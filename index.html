@@ -1,2131 +1,2117 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>高雄親子遊樂園區數位導覽平台｜IG: @khfunpark.stu</title>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            warmbg: '#F8F7F4',
-            softcard: '#EFECE6',
-            purecard: '#FFFFFF',
-            harbor: '#134E6F',
-            harborlight: '#2A7B9B',
-            terracotta: '#B86B4B',
-            berry: '#D84A73',
-            ink: '#1C2229',
-            muted: '#57606A'
-          },
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
   <style>
-    /* =========================================================
-       設計系統變數與基礎無障礙樣式 (Design Tokens & A11y)
-       ========================================================= */
     :root {
-      --bg-primary: #F8F7F4;
-      --bg-card-alt: #EFECE6;
-      --bg-card-pure: #FFFFFF;
-      --color-harbor: #134E6F;
-      --color-lake: #2A7B9B;
-      --color-terracotta: #B86B4B;
-      --color-berry: #D84A73;
-      --text-main: #1C2229;
-      --text-muted: #57606A;
+      --bg-cream: #FFF8E3;
+      --bg-butter: #FFE9A8;
+      --sky-soft: #E1F1FF;
+      --sky-mid: #A8D4FF;
+      --rose-soft: #FFE5EE;
+      --rose-mid: #FFB3CC;
+      --mint-soft: #E5F8E6;
+      --mint-mid: #9EE0A4;
+      --peach-soft: #FFEAD2;
+      --peach-mid: #FFC285;
+      --ink-dark: #253047;
+      --ink-muted: #55627A;
+      --line-dark: #253047;
+      --card-white: #FFFFFF;
+      --header-h: 68px;
+      --bottom-h: 68px;
+      --shadow-card: 0 6px 0 rgba(37, 48, 71, 0.12);
+      --shadow-pop: 0 5px 0 var(--line-dark);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      font-family: "Inter", "Noto Sans TC", sans-serif;
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 10% 12%, var(--sky-soft) 0%, transparent 28%),
+        radial-gradient(circle at 90% 18%, var(--rose-soft) 0%, transparent 30%),
+        radial-gradient(circle at 20% 78%, var(--mint-soft) 0%, transparent 32%),
+        radial-gradient(circle at 85% 75%, var(--peach-soft) 0%, transparent 28%);
+      line-height: 1.65;
+      padding-top: var(--header-h);
+      padding-bottom: calc(var(--bottom-h) + 28px);
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    /* 高對比鍵盤聚焦框 (:focus-visible) */
-    *:focus-visible {
-      outline: 2.5px solid #D84A73 !important;
-      outline-offset: 2px !important;
-      border-radius: 0.75rem;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* 跳至主要內容錨點 */
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
     .skip-link {
       position: fixed;
-      top: -100px;
       left: 16px;
-      z-index: 9999;
-      background: #134E6F;
-      color: #FFFFFF;
-      padding: 12px 20px;
-      border-radius: 14px;
+      top: -60px;
+      z-index: 2000;
+      background: var(--line-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(19, 78, 111, 0.3);
       transition: top 0.2s ease;
     }
+
     .skip-link:focus {
-      top: 16px;
+      top: 12px;
     }
 
-    /* 連續曲率圓角 (Squircle 視覺近似) */
-    .squircle-card {
-      border-radius: 26px;
-      box-shadow: 0 4px 20px -2px rgba(28, 34, 41, 0.05), 0 1px 3px rgba(28, 34, 41, 0.03);
+    /* Minimal Sticky Header: Only IG Link & Feedback Form Tab */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 1000;
+      background: rgba(255, 248, 227, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2.5px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 18px;
     }
-    .squircle-btn {
+
+    .header-nav-minimal {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sky-soft);
+      border: 2px solid var(--line-dark);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+    }
+
+    .nav-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: 140px;
+      background: var(--bg-butter);
+      border: 2px solid var(--line-dark);
+      border-radius: var(--radius-pill);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-dark);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      position: relative;
+      z-index: 1;
+      border: 2px solid var(--line-dark);
+      background: var(--card-white);
+      color: var(--ink-dark);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 var(--line-dark);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      background: var(--bg-butter);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--line-dark);
+    }
+
+    .pill-btn.rose { background: var(--rose-soft); }
+    .pill-btn.sky { background: var(--sky-soft); }
+    .pill-btn.mint { background: var(--mint-soft); }
+    .pill-btn.peach { background: var(--peach-soft); }
+
+    /* Main Container & Single-View Switching */
+    .main-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 18px 20px;
+    }
+
+    .page-view {
+      display: none;
+      animation: viewFade 0.28s ease;
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--sky-soft) 0%, var(--bg-butter) 52%, var(--rose-soft) 100%);
+      border: 3px solid var(--line-dark);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-pop);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--line-dark);
+      background: var(--card-white);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .hero-h1 {
+      margin: 8px 0 12px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.22;
+      font-weight: 900;
+    }
+
+    .hero-sub-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      border: 2px solid var(--line-dark);
+      border-radius: 12px;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .archive-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-side-panel {
+      background: var(--card-white);
+      border: 2.5px solid var(--line-dark);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-mini-box {
+      border: 2px solid var(--line-dark);
       border-radius: 16px;
-      min-width: 44px;
-      min-height: 44px;
+      padding: 12px 14px;
     }
 
-    /* 毛玻璃與玻璃擬態按鈕 (具備底層遮罩保護確保 WCAG AA 對比) */
-    .glass-nav {
-      background: rgba(248, 247, 244, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(28, 34, 41, 0.07);
+    .guide-mini-box.mint { background: var(--mint-soft); }
+    .guide-mini-box.peach { background: var(--peach-soft); }
+
+    .guide-mini-title {
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
     }
-    .glass-btn {
-      background: rgba(248, 247, 244, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(19, 78, 111, 0.22);
-      color: #134E6F;
-      box-shadow: 0 8px 24px rgba(19, 78, 111, 0.12);
+
+    /* Section Headers & Cards */
+    .section-box {
+      background: var(--card-white);
+      border: 2.5px solid var(--line-dark);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
     }
-    .glass-btn:hover {
-      background: #FFFFFF;
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .section-h2 {
+      margin: 4px 0 8px;
+      font-size: clamp(21px, 2.5vw, 28px);
+      font-weight: 900;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 2px solid var(--line-dark);
+      background: var(--bg-cream);
+      color: var(--ink-dark);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.is-active {
+      background: var(--bg-butter);
+      box-shadow: 0 3px 0 var(--line-dark);
+      transform: translateY(-1px);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-input-wrap i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--line-dark);
+      background: var(--bg-cream);
+      font-size: 13.5px;
+      color: var(--ink-dark);
+    }
+
+    /* 8 Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .chapter-card {
+      border: 2.5px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 18px;
+      background: var(--bg-cream);
+      box-shadow: 0 4px 0 rgba(37, 48, 71, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chapter-card:nth-child(4n+1) { background: #FFFDF4; }
+    .chapter-card:nth-child(4n+2) { background: #F4FAFF; }
+    .chapter-card:nth-child(4n+3) { background: #FFF5F8; }
+    .chapter-card:nth-child(4n+4) { background: #F4FCF5; }
+
+    .chapter-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chapter-code {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line-dark);
+      background: var(--card-white);
+    }
+
+    .fav-toggle-btn {
+      border: 2px solid var(--line-dark);
+      background: var(--card-white);
+      color: var(--ink-dark);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fav-toggle-btn.is-fav {
+      background: var(--rose-mid);
+    }
+
+    .chapter-title {
+      margin: 6px 0 4px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .chapter-age {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .chapter-desc {
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    .badge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mini-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line-dark);
+      background: var(--card-white);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-tag.rain { background: var(--sky-soft); }
+    .mini-tag.shoe { background: var(--peach-soft); }
+    .mini-tag.clear { background: var(--rose-soft); }
+    .mini-tag.outdoor { background: var(--mint-soft); }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1.5px dashed rgba(37, 48, 71, 0.25);
+    }
+
+    /* Interactive Map & Full 28 Facilities */
+    .map-overview-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .park-blueprint {
+      position: relative;
+      background: linear-gradient(180deg, #E8F6E8 0%, #F4FAFF 55%, #FFF7DF 100%);
+      border: 3px solid var(--line-dark);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .road-bar {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--card-white);
+      border: 2px solid var(--line-dark);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      margin: 6px auto;
+      width: fit-content;
+    }
+
+    .park-inner-zones {
+      display: grid;
+      grid-template-columns: 1fr 0.72fr 1.15fr;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .zone-box {
+      border: 2px dashed var(--line-dark);
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .zone-box.west { background: rgba(229, 248, 230, 0.85); }
+    .zone-box.rail { background: rgba(255, 233, 168, 0.75); }
+    .zone-box.east { background: rgba(225, 241, 255, 0.85); }
+
+    .zone-heading {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gate-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .gate-pin {
+      border: 2px solid var(--line-dark);
+      background: var(--peach-soft);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gate-pin:hover, .gate-pin.is-selected {
+      background: var(--bg-butter);
+      box-shadow: 0 2px 0 var(--line-dark);
+    }
+
+    .node-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .map-node-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--line-dark);
+      background: var(--card-white);
+      color: var(--ink-dark);
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .map-node-btn:hover, .map-node-btn.is-selected {
+      background: var(--bg-butter);
+      transform: scale(1.12);
+      box-shadow: 0 2px 0 var(--line-dark);
+    }
+
+    .bubble-card {
+      margin-top: 14px;
+      background: var(--card-white);
+      border: 2.5px solid var(--line-dark);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 0 rgba(37, 48, 71, 0.14);
+    }
+
+    .locate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Full 28 Facilities Directory */
+    .facilities-28-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .zone-list-card {
+      border: 2.5px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 16px;
+      background: var(--bg-cream);
+    }
+
+    .zone-list-card.semi { background: #F2FAF3; }
+    .zone-list-card.indoor { background: #FFF4F7; }
+
+    .facility-num-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+    }
+
+    .facility-num-item {
+      background: var(--card-white);
+      border: 1.8px solid var(--line-dark);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .facility-num-item:hover {
+      background: var(--bg-butter);
+    }
+
+    .num-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--sky-mid);
+      border: 1.5px solid var(--line-dark);
+      display: inline-grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* AI Concierge */
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .chat-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--line-dark);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 210px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .chat-msg {
+      padding: 11px 15px;
+      border-radius: 16px;
+      border: 2px solid var(--line-dark);
+      max-width: 88%;
+      font-size: 14px;
+    }
+
+    .chat-msg.bot {
+      background: var(--sky-soft);
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: var(--bg-butter);
+      align-self: flex-end;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--line-dark);
+      font-size: 14px;
+    }
+
+    /* Handbook & Checklist */
+    .handbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .handbook-card {
+      border: 2.5px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 18px;
+      background: var(--bg-cream);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--card-white);
+      border: 2px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .checklist-item input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--line-dark);
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mint-soft);
+      border: 2px solid var(--line-dark);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* Feedback Form */
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--line-dark);
+      background: var(--bg-cream);
+      font-size: 14px;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(37, 48, 71, 0.45);
+      z-index: 1600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--card-white);
+      border: 3px solid var(--line-dark);
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: var(--shadow-pop);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--card-white);
+      border-top: 3px solid var(--line-dark);
+      padding: 28px 18px 36px;
+      margin-top: 28px;
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .legal-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .footer-bottom-note {
+      max-width: 1220px;
+      margin: 20px auto 0;
+      padding-top: 16px;
+      border-top: 1.5px dashed rgba(37, 48, 71, 0.25);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Translucent Back-to-Home Floating Button */
+    .float-home-btn {
+      position: fixed;
+      right: 18px;
+      bottom: calc(var(--bottom-h) + 14px);
+      z-index: 1100;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 48, 71, 0.65);
+      background: rgba(255, 233, 168, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--ink-dark);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 48, 71, 0.16);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .float-home-btn:hover {
+      background: rgba(255, 233, 168, 0.95);
       transform: translateY(-2px);
     }
-    .glass-btn:active {
-      transform: scale(0.97);
-    }
 
-    /* 首屏策展梯形排版標題 (Trapezoid Editorial Typography) */
-    .trapezoid-line-1 {
-      display: inline-block;
-      padding: 0.2em 0.65em 0.2em 0.45em;
-      background: #134E6F;
-      color: #F8F7F4;
-      clip-path: polygon(0 0, 100% 0, 94% 100%, 0% 100%);
-      border-radius: 8px 0 0 8px;
-    }
-    .trapezoid-line-2 {
-      display: inline-block;
-      padding: 0.2em 0.85em 0.2em 0.45em;
-      background: #EFECE6;
-      color: #1C2229;
-      clip-path: polygon(0 0, 96% 0, 100% 100%, 0% 100%);
-      border-left: 4px solid #D84A73;
-    }
-    .trapezoid-line-3 {
-      display: inline-block;
-      padding: 0.18em 0.95em 0.18em 0.45em;
-      background: #FFFFFF;
-      color: #134E6F;
-      clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
-      box-shadow: 0 6px 18px rgba(28, 34, 41, 0.06);
-    }
-
-    /* 互動元件狀態：懸停與按下 */
-    .interactive-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-    }
-    .interactive-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -6px rgba(19, 78, 111, 0.12);
-    }
-    .interactive-btn {
-      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-    }
-    .interactive-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-    .interactive-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    /* 下拉操作選單：從按鈕中心延伸，選項逐條顯示 */
-    .dropdown-menu {
-      transform-origin: top center;
-      opacity: 0;
-      transform: scale(0.92) translateY(-6px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dropdown-menu.open {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-    }
-    .dropdown-menu.open .dropdown-item {
-      animation: staggerSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      opacity: 0;
-    }
-    .dropdown-menu.open .dropdown-item:nth-child(1) { animation-delay: 0.03s; }
-    .dropdown-menu.open .dropdown-item:nth-child(2) { animation-delay: 0.07s; }
-    .dropdown-menu.open .dropdown-item:nth-child(3) { animation-delay: 0.11s; }
-    .dropdown-menu.open .dropdown-item:nth-child(4) { animation-delay: 0.15s; }
-    .dropdown-menu.open .dropdown-item:nth-child(5) { animation-delay: 0.19s; }
-
-    @keyframes staggerSlideIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 確認對話框：回彈效果 */
-    @keyframes modalBounceIn {
-      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
-      65% { opacity: 1; transform: scale(1.025) translateY(-2px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-bounce {
-      animation: modalBounceIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* 滾動漸顯 (Scroll Reveal) */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-item.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 待跑頁面掃光骨架屏 (Shimmer Skeleton) */
-    .skeleton-shimmer {
-      position: relative;
-      overflow: hidden;
-      background-color: #E5E1D8;
-      border-radius: 14px;
-    }
-    .skeleton-shimmer::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      transform: translateX(-100%);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-      animation: shimmerSweep 1.3s infinite;
-    }
-    @keyframes shimmerSweep {
-      100% { transform: translateX(100%); }
-    }
-
-    /* 文字提示 (Tooltip) */
-    .tooltip-wrapper {
-      position: relative;
-    }
-    .tooltip-box {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      background: #1C2229;
-      color: #F8F7F4;
-      font-size: 12px;
-      line-height: 1.4;
+    /* Fixed Bottom Navigation Bar with Sliding Pill */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-h);
+      z-index: 1200;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 2.5px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 6px 10px;
-      border-radius: 10px;
-      white-space: nowrap;
-      opacity: 0;
+    }
+
+    .bottom-nav-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      width: 100%;
+      max-width: 780px;
+      height: 100%;
+      background: var(--bg-cream);
+      border: 2px solid var(--line-dark);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .bottom-slider {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: 120px;
+      background: var(--mint-mid);
+      border: 1.5px solid var(--line-dark);
+      border-radius: var(--radius-pill);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
-      z-index: 40;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
-    }
-    .tooltip-wrapper:hover .tooltip-box,
-    .tooltip-wrapper:focus-within .tooltip-box {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      z-index: 0;
     }
 
-    /* 隱藏水平捲軸但保留滑動 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .bottom-nav-btn {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
 
-    /* 動態減敏支援 (prefers-reduced-motion) */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+    .bottom-nav-btn i {
+      font-size: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-card,
+      .map-overview-grid {
+        grid-template-columns: 1fr;
       }
-      .reveal-item {
-        opacity: 1 !important;
-        transform: none !important;
+
+      .park-inner-zones {
+        grid-template-columns: 1fr;
       }
-      .parallax-layer {
-        transform: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .bottom-nav-btn span {
+        font-size: 10.5px;
       }
     }
   </style>
 </head>
-<body class="bg-warmbg text-ink antialiased selection:bg-berry selection:text-white">
+<body>
+  <a href="#mainContent" class="skip-link" id="skipToMain">跳至主要內容 (Skip to Main Content)</a>
 
-  <!-- 1. 跳至主要內容錨點 (Tab 鍵顯示) -->
-  <a href="#main-content" class="skip-link">跳至主要內容 (Skip to Main Content)</a>
-
-  <!-- 2. 頂部毛玻璃導航列 + 封面收進導航欄（置中） -->
-  <header id="site-header" class="glass-nav fixed top-0 inset-x-0 z-50 h-16 transition-shadow duration-200">
-    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2 relative">
-      <!-- 左側品牌標誌 -->
-      <div class="flex items-center gap-2.5 z-10">
-        <button type="button" onclick="switchView('guide'); scrollToTopSmooth();" class="squircle-btn flex items-center gap-2.5 px-2 text-left interactive-btn" aria-label="返回高雄親子遊樂園區導覽首頁">
-          <span class="w-9 h-9 rounded-xl bg-harbor text-warmbg flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm">
-            KH
-          </span>
-          <span class="hidden sm:flex flex-col">
-            <span class="text-xs font-bold tracking-wider text-harbor uppercase">EXHIBITION GUIDE</span>
-            <span class="text-xs text-muted font-medium">@khfunpark.stu</span>
-          </span>
-        </button>
-      </div>
-
-      <!-- 中央：封面收進導航欄（捲動離開首屏後平滑浮現並置中） -->
-      <div id="nav-center-title" class="pointer-events-none absolute inset-x-0 flex justify-center items-center opacity-0 translate-y-2 transition-all duration-300" aria-hidden="true">
-        <div class="px-3.5 py-1.5 rounded-full bg-softcard/90 border border-harbor/15 shadow-xs flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-berry"></span>
-          <span class="text-xs sm:text-sm font-bold text-ink tracking-tight truncate max-w-[160px] sm:max-w-none">高雄親子遊樂園區</span>
-        </div>
-      </div>
-
-      <!-- 右側功能操作區 -->
-      <nav aria-label="主要功能導覽" class="flex items-center gap-1.5 sm:gap-2 z-10">
-        <!-- 模擬登入狀態切換（供測試回饋表單自動偵測帶入帳號） -->
-        <div class="tooltip-wrapper">
-          <button type="button" id="auth-toggle-btn" onclick="toggleMockLogin()" class="squircle-btn px-2.5 sm:px-3 bg-softcard hover:bg-white text-ink text-xs font-semibold flex items-center gap-1.5 border border-ink/10 interactive-btn" aria-pressed="false">
-            <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-muted"></span>
-            <span id="auth-status-label" class="hidden md:inline">訪客模式</span>
-            <span class="md:hidden">登入</span>
-          </button>
-          <span class="tooltip-box" role="tooltip">切換登入狀態（測試回饋表單自動帶入帳號）</span>
-        </div>
-
-        <!-- 我的收藏按鈕（含數量徽章） -->
-        <button type="button" onclick="switchView('guide'); document.getElementById('saved-section').scrollIntoView({behavior:'smooth'});" class="squircle-btn px-2.5 sm:px-3.5 bg-purecard hover:bg-softcard text-ink text-xs sm:text-sm font-semibold flex items-center gap-1.5 border border-ink/10 interactive-btn" aria-label="查看我的收藏清單">
-          <svg class="w-4 h-4 text-berry" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <span class="hidden sm:inline">收藏</span>
-          <span id="nav-saved-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-berry text-white text-xs font-bold">0</span>
-        </button>
-
-        <!-- 獨立回饋表單切換按鈕 -->
-        <button type="button" id="nav-feedback-btn" onclick="openFeedbackView()" class="squircle-btn px-2.5 sm:px-3.5 bg-harbor text-white hover:bg-harbor/90 text-xs sm:text-sm font-semibold flex items-center gap-1.5 interactive-btn">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l2.5-2.5H19a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-          <span class="hidden sm:inline">意見回饋</span>
-        </button>
-
-        <!-- 下拉操作選單（從按鈕中心延伸，選項逐條顯示） -->
-        <div class="relative" id="nav-dropdown-container">
-          <button type="button" id="nav-menu-btn" onclick="toggleDropdownMenu()" aria-expanded="false" aria-haspopup="true" aria-controls="nav-dropdown-menu" class="squircle-btn w-11 h-11 bg-softcard hover:bg-white text-ink flex items-center justify-center border border-ink/10 interactive-btn" aria-label="展開更多導覽選單">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
-            </svg>
-          </button>
-          <div id="nav-dropdown-menu" role="menu" aria-labelledby="nav-menu-btn" class="dropdown-menu absolute right-0 mt-2 w-56 bg-purecard squircle-card border border-ink/10 p-2 shadow-xl z-50">
-            <button type="button" role="menuitem" onclick="navigateSection('zones-section')" class="dropdown-item w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-ink hover:bg-softcard flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-harbor"></span>展區與設施探索
-            </button>
-            <button type="button" role="menuitem" onclick="navigateSection('map-section')" class="dropdown-item w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-ink hover:bg-softcard flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-harborlight"></span>互動導覽地圖
-            </button>
-            <button type="button" role="menuitem" onclick="navigateSection('ai-section')" class="dropdown-item w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-ink hover:bg-softcard flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-berry"></span>AI 導覽智慧問答
-            </button>
-            <button type="button" role="menuitem" onclick="navigateSection('checklist-section')" class="dropdown-item w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-ink hover:bg-softcard flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-terracotta"></span>行前指南與清單
-            </button>
-            <button type="button" role="menuitem" onclick="closeDropdownMenu(); openFeedbackView();" class="dropdown-item w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-berry hover:bg-softcard flex items-center gap-2.5 border-t border-ink/5 mt-1 pt-2.5">
-              <span><i class="ri-mail-line"></i></span>疑問與建議回饋表單
-            </button>
-          </div>
-        </div>
-      </nav>
-    </div>
+  <header class="site-header" role="banner">
+    <nav class="header-nav-minimal" id="headerNav" aria-label="頁首快速連結">
+      <div class="nav-slider" id="headerNavSlider" aria-hidden="true"></div>
+      <button type="button" class="nav-btn" id="headerFeedbackTabBtn" data-tab="feedback">
+        <i class="ri-chat-smile-2-line"></i><span>疑問與建議回饋表單</span>
+      </button>
+      <a class="pill-btn rose" href="https://www.instagram.com/khfunpark.stu/" target="_blank" rel="noopener noreferrer">
+        <i class="ri-instagram-line"></i><span>@khfunpark.stu</span>
+      </a>
+    </nav>
   </header>
 
-  <!-- =========================================================
-       主導覽視圖 (Main Guide View)
-       ========================================================= -->
-  <main id="main-content" class="pt-16">
-    <div id="guide-view">
-
-      <!-- 3. 首屏（Hero）策展海報：梯形排版 + 視差投圖 + Z-Pattern + 玻璃擬態按鈕 -->
-      <section id="hero-section" aria-labelledby="hero-heading" class="relative overflow-hidden border-b border-ink/10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-14 md:pb-16">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-            <!-- Z-Pattern 起點：左上策展標籤 -> 梯形主標題 -> 雙族群定位說明 -> 左下主 CTA -->
-            <div class="lg:col-span-7 space-y-6 z-10">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-harbor/10 text-harbor text-xs font-bold tracking-wide">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                  CURATED PLAYGROUND · 原台鐵高雄機廠轉型
-                </span>
-                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold">
-                  全區免費開放 · 逾 30 項分齡設施
-                </span>
-              </div>
-
-              <!-- 梯形排版主標題 (Trapezoid Editorial Typography) -->
-              <h1 id="hero-heading" class="flex flex-col items-start gap-2 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-                <span class="trapezoid-line-1">像逛藝術展演</span>
-                <span class="trapezoid-line-2">高雄親子遊樂園區</span>
-                <span class="trapezoid-line-3 text-xl sm:text-2xl md:text-3xl font-bold">挑高鋼構 × 空間探險 × 安心導覽</span>
-              </h1>
-
-              <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                結合 <strong class="text-harbor font-semibold">高雄親子遊樂園區前身</strong> 的舊機廠空間美學與
-                <strong class="text-harbor font-semibold">網頁</strong> 的條理指引。
-              打造零疲勞的數位導覽體驗。
-              </p>
-
-              <!-- Z-Pattern 終點：主行動呼籲 CTA (展演莓紅) + 玻璃擬態按鈕 -->
-              <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                <a href="#zones-section" class="squircle-btn px-6 py-3.5 bg-berry hover:bg-berry/90 text-white font-bold text-sm sm:text-base shadow-lg shadow-berry/25 inline-flex items-center gap-2 interactive-btn">
-                  <span>探索 8 大策展篇章</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </a>
-                <a href="#map-section" class="squircle-btn glass-btn px-5 py-3.5 font-bold text-sm sm:text-base inline-flex items-center gap-2 interactive-btn">
-                  <svg class="w-4 h-4 text-harbor" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                  <span>互動導覽地圖</span>
-                </a>
-                <a href="https://www.instagram.com/khfunpark.stu" target="_blank" rel="noopener noreferrer" class="squircle-btn px-4 py-3.5 bg-softcard hover:bg-purecard text-ink font-semibold text-sm inline-flex items-center gap-1.5 border border-ink/10 interactive-btn" aria-label="前往 IG @khfunpark.stu 觀看貼文與短影音（開新分頁）">
-                  <span>IG @khfunpark.stu</span>
-                  <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- 右側：視差投圖策展主視覺（原台鐵高雄機廠挑高鋼構 × 天車雲朵網概念） -->
-            <div class="lg:col-span-5 relative">
-              <div class="squircle-card bg-purecard p-3 sm:p-4 border border-ink/10 relative overflow-hidden">
-                <div id="hero-parallax-box" class="parallax-layer relative rounded-2xl overflow-hidden bg-harbor aspect-[4/3] flex items-center justify-center">
-                  <!-- 自製高質感向量策展插畫 (無外部圖片依賴，絕不破圖) -->
-                  <svg viewBox="0 0 480 360" class="w-full h-full object-cover" role="img" aria-label="原台鐵高雄機廠挑高鋼構桁架與天車雲朵網遊藝裝置策展視覺插畫">
-                    <defs>
-                      <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#134E6F"/>
-                        <stop offset="55%" stop-color="#2A7B9B"/>
-                        <stop offset="100%" stop-color="#E8DFD3"/>
-                      </linearGradient>
-                      <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#D84A73" stop-opacity="0.85"/>
-                        <stop offset="100%" stop-color="#B86B4B" stop-opacity="0.2"/>
-                      </linearGradient>
-                    </defs>
-                    <rect width="480" height="360" fill="url(#skyGrad)"/>
-                    <!-- 建築光影圓形裝置 -->
-                    <circle cx="365" cy="95" r="78" fill="url(#sunGlow)"/>
-                    <circle cx="365" cy="95" r="44" fill="#F8F7F4" fill-opacity="0.2"/>
-                    <!-- 台鐵機廠挑高鋼構桁架 -->
-                    <g stroke="#F8F7F4" stroke-opacity="0.35" stroke-width="2.5" fill="none">
-                      <polygon points="30,110 240,35 450,110"/>
-                      <line x1="30" y1="110" x2="450" y2="110"/>
-                      <line x1="100" y1="85" x2="100" y2="110"/>
-                      <line x1="170" y1="60" x2="170" y2="110"/>
-                      <line x1="240" y1="35" x2="240" y2="110"/>
-                      <line x1="310" y1="60" x2="310" y2="110"/>
-                      <line x1="380" y1="85" x2="380" y2="110"/>
-                      <line x1="100" y1="110" x2="170" y2="60"/>
-                      <line x1="170" y1="110" x2="240" y2="35"/>
-                      <line x1="310" y1="110" x2="240" y2="35"/>
-                      <line x1="380" y1="110" x2="310" y2="60"/>
-                      <!-- 鋼構立柱 -->
-                      <rect x="42" y="110" width="14" height="195" fill="#F8F7F4" fill-opacity="0.12"/>
-                      <rect x="424" y="110" width="14" height="195" fill="#F8F7F4" fill-opacity="0.12"/>
-                    </g>
-                    <!-- 天車橫樑與雲朵攀爬網意象 -->
-                    <rect x="35" y="128" width="410" height="12" rx="4" fill="#B86B4B"/>
-                    <path d="M110,140 Q180,225 250,165 T385,155" stroke="#F8F7F4" stroke-width="4" fill="none" stroke-dasharray="6 5"/>
-                    <ellipse cx="215" cy="185" rx="75" ry="30" fill="#F8F7F4" fill-opacity="0.92"/>
-                    <ellipse cx="275" cy="175" rx="52" ry="24" fill="#EFECE6" fill-opacity="0.95"/>
-                    <!-- 鐵道軌道線條 -->
-                    <rect x="0" y="305" width="480" height="55" fill="#1C2229"/>
-                    <line x1="40" y1="332" x2="440" y2="332" stroke="#D84A73" stroke-width="4"/>
-                    <line x1="65" y1="344" x2="415" y2="344" stroke="#2A7B9B" stroke-width="3"/>
-                  </svg>
-
-                  <!-- 玻璃擬態浮動資訊標籤 -->
-                  <div class="absolute bottom-3 left-3 right-3 glass-btn rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <div>
-                      <p class="text-[11px] font-bold uppercase tracking-wider text-harbor">EXHIBITION ARCHIVE NO.1338</p>
-                      <p class="text-xs sm:text-sm font-bold text-ink">鳳山武慶二路 221 號 · 輕軌 C35 步行 1 分鐘</p>
-                    </div>
-                    <button type="button" onclick="document.getElementById('ai-section').scrollIntoView({behavior:'smooth'})" class="px-3 py-2 rounded-xl bg-berry text-white text-xs font-bold shrink-0 interactive-btn">
-                      問 AI 導覽
-                    </button>
-                  </div>
-                </div>
-
-                <!-- 雙族群快速導航指標 (F-Pattern 資訊掃描卡) -->
-                <div class="grid grid-cols-2 gap-2.5 mt-3">
-                  <div class="rounded-2xl bg-softcard p-3">
-                    <p class="text-xs font-bold text-berry flex items-center gap-1">
-                      <span><i class="ri-user-line"></i></span> 打卡指南
-                    </p>
-                    <p class="text-xs text-muted mt-1 leading-snug">挑高鋼構光影、天車雲朵網</p>
-                  </div>
-                  <div class="rounded-2xl bg-softcard p-3">
-                    <p class="text-xs font-bold text-harbor flex items-center gap-1">
-                      <span><i class="ri-user-line"></i></span> 遊玩指南
-                    </p>
-                    <p class="text-xs text-muted mt-1 leading-snug">半室內遮雨、球鞋限制、12:00 清場一眼看懂</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+  <main id="mainContent" class="main-container" tabindex="-1">
+    <!-- TAB 1: 展區與設施探索 -->
+    <section id="view-explore" class="page-view is-active" aria-label="展區與設施探索">
+      <div class="hero-card" id="heroTop">
+        <div>
+          <div class="tag-row">
+            <span class="info-chip"><i class="ri-train-line"></i>CURATED PLAYGROUND · 原台鐵高雄機廠轉型</span>
+            <span class="info-chip"><i class="ri-ticket-2-line"></i>全區免費開放 · 逾 30 項分齡設施</span>
+          </div>
+          <div class="hero-sub-badge"><i class="ri-sparkling-2-line"></i> 像逛藝術展演</div>
+          <h1 class="hero-h1">高雄親子遊樂園區<br />挑高鋼構 × 空間探險 × 安心導覽</h1>
+          <p class="hero-desc">
+            結合高雄親子遊樂園區前身的舊機廠空間美學與數位導覽的條理指引，打造零疲勞的親子共遊與數位導覽體驗。
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="pill-btn rose" id="scrollToChaptersBtn">
+              <i class="ri-layout-grid-line"></i><span>探索 8 大策展篇章</span>
+            </button>
+            <button type="button" class="pill-btn sky" data-switch-tab="map">
+              <i class="ri-map-pin-2-line"></i><span>互動導覽地圖</span>
+            </button>
+            <button type="button" class="pill-btn mint" data-switch-tab="ai">
+              <i class="ri-question-answer-line"></i><span>問 AI 導覽</span>
+            </button>
+            <a class="pill-btn peach" href="https://www.instagram.com/khfunpark.stu/" target="_blank" rel="noopener noreferrer">
+              <i class="ri-instagram-line"></i><span>IG @khfunpark.stu</span><i class="ri-arrow-right-up-line"></i>
+            </a>
+          </div>
+          <div class="archive-meta">
+            <span><i class="ri-archive-drawer-line"></i>EXHIBITION ARCHIVE NO.1338</span>
+            <span><i class="ri-map-pin-line"></i>鳳山武慶二路 221 號 · 輕軌 C35 步行 1 分鐘</span>
           </div>
         </div>
-      </section>
 
-      <!-- 4. 吸頂分類標籤 (Sticky Category Tabs) + 篩選匹配預覽 -->
-      <div id="sticky-filter-bar" class="sticky top-16 z-30 glass-nav py-3 px-4 sm:px-6">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div role="tablist" aria-label="展區與安全條件分類篩選" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" role="tab" aria-selected="true" data-filter="all" onclick="setFilter('all')" class="filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap bg-harbor text-white shadow-xs interactive-btn">
-              全區總覽 (<span id="count-all">8</span>)
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-filter="indoor" onclick="setFilter('indoor')" class="filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap bg-purecard text-ink border border-ink/10 hover:bg-softcard interactive-btn">
-              <i class="ri-showers-line"></i> 半室內可遮雨 (<span id="count-indoor">5</span>)
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-filter="sneakers" onclick="setFilter('sneakers')" class="filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap bg-purecard text-ink border border-ink/10 hover:bg-softcard interactive-btn">
-              <i class="ri-footprint-fill"></i> 須穿包覆球鞋 (<span id="count-sneakers">2</span>)
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-filter="climb" onclick="setFilter('climb')" class="filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap bg-purecard text-ink border border-ink/10 hover:bg-softcard interactive-btn">
-              <i class="ri-barricade-line"></i> 攀爬與體能 (<span id="count-climb">4</span>)
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-filter="wheels" onclick="setFilter('wheels')" class="filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap bg-purecard text-ink border border-ink/10 hover:bg-softcard interactive-btn">
-              <i class="ri-bike-line"></i> 輪動與騎乘 (<span id="count-wheels">1</span>)
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-filter="railway" onclick="setFilter('railway')" class="filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap bg-purecard text-ink border border-ink/10 hover:bg-softcard interactive-btn">
-              <i class="ri-subway-fill"></i> 鐵道文化休憩 (<span id="count-railway">1</span>)
-            </button>
+        <aside class="hero-side-panel" aria-label="快速重點指南">
+          <div class="guide-mini-box mint">
+            <div class="guide-mini-title"><i class="ri-camera-3-line"></i>打卡指南</div>
+            <p style="margin:0;font-size:13.5px;">挑高鋼構光影、天車雲朵網、中央鐵道軌跡與舊機廠空間美學。</p>
           </div>
-
-          <!-- 即時關鍵字搜尋框 -->
-          <div class="relative shrink-0 sm:w-60">
-            <label for="zone-search-input" class="sr-only">搜尋展區或設施名稱</label>
-            <input id="zone-search-input" type="search" oninput="handleSearchInput(this.value)" placeholder="搜尋天車、沙坑、攀岩..." class="w-full h-11 pl-9 pr-4 rounded-2xl bg-purecard border border-ink/15 text-sm text-ink placeholder:text-muted" />
-            <svg class="w-4 h-4 text-muted absolute left-3 top-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <div class="guide-mini-box peach">
+            <div class="guide-mini-title"><i class="ri-shield-check-line"></i>遊玩指南</div>
+            <p style="margin:0;font-size:13.5px;">半室內遮雨、須穿包覆球鞋提醒、12:00-13:10 清場時段一眼看懂。</p>
           </div>
-        </div>
+          <div class="guide-mini-box" style="background:var(--sky-soft);">
+            <div class="guide-mini-title"><i class="ri-time-line"></i>今日營運摘要</div>
+            <p style="margin:0;font-size:13px;">每日 09:00－19:00（約 18:50 截止排隊）；一般週二、週三休園，寒暑假週三休園。</p>
+          </div>
+        </aside>
       </div>
 
-      <!-- 5. 策展單元（Chapter / Zone 卡片）與翻展冊微互動 -->
-      <section id="zones-section" aria-labelledby="zones-heading" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-harborlight">EXHIBITION CHAPTERS · 01 — 08</p>
-            <h2 id="zones-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">單元與分齡遊憩體驗</h2>
-          </div>
-          <p id="filter-status-text" class="text-sm text-muted font-medium" aria-live="polite">
-            目前顯示全部 8 個展區篇章（卡片含遮雨、球鞋與清場標記）
-          </p>
-        </div>
-
-        <!-- 展區卡片網格 -->
-        <div id="zones-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- 由 JavaScript 動態渲染 8 張高質感策展卡片 -->
-        </div>
-
-        <!-- 篩選無結果空狀態 (Empty State 防呆引導) -->
-        <div id="zones-empty-state" class="hidden squircle-card bg-softcard p-8 sm:p-12 text-center max-w-xl mx-auto my-6">
-          <div class="w-14 h-14 rounded-2xl bg-harbor/10 text-harbor mx-auto flex items-center justify-center text-2xl font-bold mb-4">
-            ?
-          </div>
-          <h3 class="text-xl font-bold text-ink">找不到符合條件的展區設施</h3>
-          <p class="text-sm text-muted mt-2 leading-relaxed">
-            目前沒有同時符合所選分類與關鍵字的項目。您可以一鍵重設篩選條件，或直接向下方 AI 導覽詢問建議。
-          </p>
-          <button type="button" onclick="resetFilters()" class="squircle-btn mt-5 px-6 py-3 bg-berry text-white font-bold text-sm interactive-btn">
-            一鍵重設所有篩選
-          </button>
-        </div>
-      </section>
-
-      <!-- 6. 互動導覽地圖（Interactive Wayfinding Map） -->
-      <section id="map-section" aria-labelledby="map-heading" class="bg-softcard/70 border-y border-ink/10 py-12 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-harbor">INTERACTIVE WAYFINDING · 空間方位與出入口</p>
-              <h2 id="map-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">園區互動導覽平面圖</h2>
-            </div>
-            <p class="text-sm text-muted max-w-md">
-              點擊地圖上的圓形點位或大門標記，即可彈出「氣泡卡片」檢視設施摘要、遮雨狀態與提醒（按 <kbd class="px-1.5 py-0.5 bg-purecard border border-ink/20 rounded text-xs font-mono">Esc</kbd> 可關閉氣泡）。
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- 左側/上方：互動式向量平面圖 SVG -->
-            <div class="lg:col-span-8 squircle-card bg-purecard p-4 sm:p-6 border border-ink/10 relative">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-                  <span class="inline-flex items-center gap-1.5 text-harbor"><span class="w-3 h-3 rounded-sm bg-harbor/20 border border-harbor"></span>東側半室內鋼構廠房（可遮雨）</span>
-                  <span class="inline-flex items-center gap-1.5 text-harborlight"><span class="w-3 h-3 rounded-sm bg-harborlight/20 border border-harborlight"></span>西側戶外綠帶</span>
-                  <span class="inline-flex items-center gap-1.5 text-terracotta"><span class="w-3 h-3 rounded-sm bg-terracotta/25 border border-terracotta"></span>中央鐵道走道</span>
-                </div>
-                <span class="text-xs text-muted font-medium">佔地約 1.5 公頃</span>
-              </div>
-
-              <!-- 互動地圖 SVG 容器 -->
-              <div class="relative w-full rounded-2xl overflow-hidden bg-warmbg border border-ink/10">
-                <svg viewBox="0 0 760 440" class="w-full h-auto block select-none" role="img" aria-label="高雄親子遊樂園區平面導覽圖，標示西側戶外綠帶、中央鐵道走道、東側半室內廠房與六大出入口">
-                  <!-- 外圍道路標示 -->
-                  <rect x="0" y="0" width="760" height="34" fill="#E5E1D8"/>
-                  <text x="380" y="21" text-anchor="middle" fill="#57606A" font-size="12" font-weight="700">北側 · 武昌路（北側武昌路大門）</text>
-
-                  <rect x="0" y="406" width="760" height="34" fill="#E5E1D8"/>
-                  <text x="380" y="427" text-anchor="middle" fill="#57606A" font-size="12" font-weight="700">南側 · 二聖路（南側二聖路大門 / 輕軌 C36 凱旋二聖站方向）</text>
-
-                  <rect x="0" y="34" width="66" height="372" fill="#134E6F" fill-opacity="0.1"/>
-                  <text x="33" y="220" text-anchor="middle" fill="#134E6F" font-size="12" font-weight="800" transform="rotate(-90 33 220)">西側 · 高雄輕軌 C35 凱旋武昌站（步行約1分）</text>
-
-                  <rect x="694" y="34" width="66" height="372" fill="#E5E1D8"/>
-                  <text x="727" y="220" text-anchor="middle" fill="#57606A" font-size="12" font-weight="700" transform="rotate(90 727 220)">東側 · 武慶二路 221 號大門</text>
-
-                  <!-- 三大功能分區色塊 -->
-                  <!-- 西側戶外活動綠帶 -->
-                  <rect x="82" y="54" width="215" height="332" rx="18" fill="#2A7B9B" fill-opacity="0.12" stroke="#2A7B9B" stroke-width="2" stroke-dasharray="6 4"/>
-                  <text x="189" y="82" text-anchor="middle" fill="#2A7B9B" font-size="13" font-weight="800">西側戶外活動綠帶</text>
-                  <text x="189" y="100" text-anchor="middle" fill="#57606A" font-size="11">沙坑 · 彈跳床 · 水霧 · 輪動坡道</text>
-
-                  <!-- 中央鐵道意象走道 -->
-                  <rect x="312" y="54" width="120" height="332" rx="16" fill="#B86B4B" fill-opacity="0.14" stroke="#B86B4B" stroke-width="2"/>
-                  <line x1="364" y1="68" x2="364" y2="372" stroke="#B86B4B" stroke-width="2" stroke-dasharray="8 6"/>
-                  <line x1="380" y1="68" x2="380" y2="372" stroke="#B86B4B" stroke-width="2" stroke-dasharray="8 6"/>
-                  <text x="372" y="82" text-anchor="middle" fill="#B86B4B" font-size="12" font-weight="800">中央鐵道走道</text>
-
-                  <!-- 東側挑高半室內廠房 -->
-                  <rect x="448" y="54" width="230" height="332" rx="18" fill="#134E6F" fill-opacity="0.13" stroke="#134E6F" stroke-width="2.5"/>
-                  <text x="563" y="82" text-anchor="middle" fill="#134E6F" font-size="13" font-weight="800">東側挑高半室內廠房</text>
-                  <text x="563" y="100" text-anchor="middle" fill="#134E6F" font-size="11" font-weight="600">☂ 遮陽避雨 · 鋼構桁架</text>
-
-                  <!-- 六大出入口標示 -->
-                  <g font-size="10" font-weight="700">
-                    <rect x="64" y="125" width="38" height="22" rx="6" fill="#134E6F"/><text x="83" y="140" text-anchor="middle" fill="#FFF">西一門</text>
-                    <rect x="64" y="285" width="38" height="22" rx="6" fill="#134E6F"/><text x="83" y="300" text-anchor="middle" fill="#FFF">西二門</text>
-                    <rect x="348" y="32" width="48" height="20" rx="6" fill="#57606A"/><text x="372" y="46" text-anchor="middle" fill="#FFF">北側大門</text>
-                    <rect x="348" y="388" width="48" height="20" rx="6" fill="#57606A"/><text x="372" y="402" text-anchor="middle" fill="#FFF">南側大門</text>
-                    <rect x="658" y="135" width="42" height="22" rx="6" fill="#134E6F"/><text x="679" y="150" text-anchor="middle" fill="#FFF">東一門</text>
-                    <rect x="658" y="285" width="42" height="22" rx="6" fill="#134E6F"/><text x="679" y="300" text-anchor="middle" fill="#FFF">東二門</text>
-                  </g>
-                </svg>
-
-                <!-- 可鍵盤聚焦與點擊的互動點位按鈕層 (確保 44x44px 觸控熱區) -->
-                <div id="map-pins-layer" class="absolute inset-0">
-                  <!-- 由 JS 動態生成對應 8 大展區的可互動點位按鈕 -->
-                </div>
-
-                <!-- 氣泡卡片 (Popover / Callout Card) -->
-                <div id="map-popover" role="dialog" aria-modal="false" aria-labelledby="popover-title" class="hidden absolute z-20 w-72 sm:w-80 bg-purecard squircle-card p-4 border border-harbor/20 shadow-2xl">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <span id="popover-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-harbor/10 text-harbor">東側半室內</span>
-                      <h3 id="popover-title" class="text-base font-extrabold text-ink mt-1">設施名稱</h3>
-                    </div>
-                    <button type="button" onclick="closeMapPopover()" class="w-9 h-9 rounded-xl bg-softcard hover:bg-ink/10 text-ink flex items-center justify-center font-bold text-sm" aria-label="關閉地圖資訊氣泡">
-                      ✕
-                    </button>
-                  </div>
-                  <p id="popover-desc" class="text-xs text-muted mt-2 leading-relaxed">設施說明</p>
-                  <div id="popover-rule" class="mt-2.5 p-2.5 rounded-xl bg-softcard text-xs font-semibold text-ink">
-                    提醒
-                  </div>
-                  <div class="mt-3 flex items-center gap-2">
-                    <button type="button" id="popover-detail-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-harbor text-white text-xs font-bold interactive-btn">
-                      查看完整詳情
-                    </button>
-                    <button type="button" id="popover-save-btn" class="py-2.5 px-3 rounded-xl bg-softcard text-ink text-xs font-bold interactive-btn">
-                      收藏
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 右側：快速點位列表與出入口動線建議 -->
-            <div class="lg:col-span-4 space-y-4">
-              <div class="squircle-card bg-purecard p-5 border border-ink/10">
-                <h3 class="text-base font-extrabold text-ink flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-harbor text-white text-xs flex items-center justify-center">1</span>
-                  出入口與動線建議
-                </h3>
-                <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-muted leading-relaxed">
-                  <li class="p-2.5 rounded-xl bg-softcard">
-                    <strong class="text-harbor">搭輕軌最省力：</strong>於 <strong class="text-ink">C35 凱旋武昌站</strong>下車，步行約 1 分鐘即達西一大門／西二大門。
-                  </li>
-                  <li class="p-2.5 rounded-xl bg-softcard">
-                    <strong class="text-harbor">遇雨天直接往東側走：</strong>東側挑高鋼構廠房具遮棚，下雨天仍可體驗天車雲朵網、抱石與積木場。
-                  </li>
-                </ul>
-              </div>
-
-              <div class="squircle-card bg-purecard p-5 border border-ink/10">
-                <h3 class="text-base font-extrabold text-ink mb-3">點選設施在地圖上定位</h3>
-                <div id="map-quick-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-                  <!-- 由 JS 動態生成 8 個點位快捷按鈕 -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. AI 導覽問答（Ask AI） -->
-      <section id="ai-section" aria-labelledby="ai-heading" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="squircle-card bg-purecard border border-ink/10 p-5 sm:p-8 shadow-sm">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-ink/10">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-berry/10 text-berry text-xs font-bold">
-                <span><i class="ri-bard-line"></i></span> THE SAGE AI CONCIERGE · 智慧導覽助手
-              </span>
-              <h2 id="ai-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-2">行前疑問？直接問 AI 導覽</h2>
-              <p class="text-sm text-muted mt-1">內建《高雄親子遊樂園區研究書》知識庫，即時解答遮雨區域、清場時段、鞋襪規範與輕軌動線。</p>
-            </div>
-            <div class="text-xs text-muted bg-softcard px-3.5 py-2.5 rounded-2xl max-w-xs">
-              <strong>提醒：</strong>請勿輸入身分證、電話或地址等敏感個資；AI 回覆僅供參考，實際規則以現場公告為準。
-            </div>
-          </div>
-
-          <!-- 預設情境問題晶片 (Quick Prompts) -->
-          <div class="mt-5">
-            <p class="text-xs font-bold text-muted mb-2.5">熱門快問（點擊立即查詢）：</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="askPresetQuestion('下雨天哪些區域可以玩？')" class="squircle-btn px-3.5 py-2 bg-softcard hover:bg-harbor hover:text-white text-ink text-xs sm:text-sm font-semibold interactive-btn">
-                <i class="ri-showers-fill"></i> 下雨天哪些區域可以玩？
-              </button>
-              <button type="button" onclick="askPresetQuestion('幾點有清場與休園日？')" class="squircle-btn px-3.5 py-2 bg-softcard hover:bg-harbor hover:text-white text-ink text-xs sm:text-sm font-semibold interactive-btn">
-                <i class="ri-time-line"></i> 幾點有清場與休園日？
-              </button>
-              <button type="button" onclick="askPresetQuestion('搭輕軌怎麼走最近？')" class="squircle-btn px-3.5 py-2 bg-softcard hover:bg-harbor hover:text-white text-ink text-xs sm:text-sm font-semibold interactive-btn">
-                <i class="ri-subway-fill"></i> 搭輕軌怎麼走最近？
-              </button>
-              <button type="button" onclick="askPresetQuestion('哪些設施一定要穿球鞋？')" class="squircle-btn px-3.5 py-2 bg-softcard hover:bg-harbor hover:text-white text-ink text-xs sm:text-sm font-semibold interactive-btn">
-                <i class="ri-footprint-fill"></i> 哪些設施一定要穿球鞋？
-              </button>
-            </div>
-          </div>
-
-          <!-- 對話歷史與掃光骨架屏區 -->
-          <div id="ai-chat-box" class="mt-5 space-y-4 max-h-96 overflow-y-auto pr-1" aria-live="polite">
-            <div class="p-4 rounded-2xl bg-softcard text-sm text-ink leading-relaxed">
-              <p class="font-bold text-harbor mb-1">AI 導覽助手：</p>
-              <p>您好！歡迎來到高雄親子遊樂園區數位導覽平台。您可以點擊上方快問，或輸入想了解的設施、適齡建議、交通與行前規範。</p>
-            </div>
-          </div>
-
-          <!-- 待跑頁面掃光骨架屏 (Shimmer Skeleton) -->
-          <div id="ai-skeleton" class="hidden mt-4 p-4 rounded-2xl bg-softcard space-y-2.5" aria-hidden="true">
-            <div class="skeleton-shimmer h-4 w-32"></div>
-            <div class="skeleton-shimmer h-3.5 w-full"></div>
-            <div class="skeleton-shimmer h-3.5 w-4/5"></div>
-          </div>
-
-          <!-- 輸入表單（含防空白送出與加載防連點鎖定） -->
-          <form id="ai-form" onsubmit="handleAiSubmit(event)" class="mt-5 flex flex-col sm:flex-row gap-2.5">
-            <label for="ai-input" class="sr-only">輸入您想詢問的園區問題</label>
-            <input id="ai-input" type="text" maxlength="120" placeholder="例如：帶 4 歲小孩適合玩哪幾區？有水霧廣場嗎？" class="flex-1 h-12 px-4 rounded-2xl bg-warmbg border border-ink/15 text-sm text-ink placeholder:text-muted" />
-            <button type="submit" id="ai-submit-btn" class="squircle-btn px-6 h-12 bg-berry hover:bg-berry/90 text-white font-bold text-sm shrink-0 inline-flex items-center justify-center gap-2 interactive-btn">
-              <span>送出提問</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- 8. 行前指南與場域防呆清單（F-Pattern 資訊架構） -->
-      <section id="checklist-section" aria-labelledby="guide-heading" class="bg-softcard/60 border-t border-ink/10 py-12 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <div class="mb-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-terracotta">THE SAGE HANDBOOK · 出遊準備與交通總表</p>
-            <h2 id="guide-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">行前指南與場域行前檢核</h2>
-          </div>
-
-          <!-- F-Pattern 三欄資訊卡 -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- 卡片 1：營業時間與清場／休園防呆 -->
-            <article class="squircle-card bg-purecard p-6 border border-ink/10 reveal-item">
-              <div class="w-10 h-10 rounded-xl bg-harbor text-white flex items-center justify-center font-bold mb-4">
-                <i class="ri-time-fill"></i>
-              </div>
-              <h3 class="text-lg font-extrabold text-ink">開放時間與休園</h3>
-              <dl class="mt-4 space-y-3 text-sm">
-                <div class="p-3 rounded-xl bg-softcard">
-                  <dt class="font-bold text-harbor">每日開放時段</dt>
-                  <dd class="text-ink font-semibold mt-0.5">09:00 － 19:00（全區免費開放）</dd>
-                </div>
-                <div class="p-3 rounded-xl bg-berry/10 border border-berry/20">
-                  <dt class="font-bold text-berry">中午清場整理（防撲空）</dt>
-                  <dd class="text-ink mt-0.5"><strong>12:00 － 13:10</strong> 部分管制設施暫停開放（下午約 18:50 截止排隊）。</dd>
-                </div>
-                <div class="p-3 rounded-xl bg-softcard">
-                  <dt class="font-bold text-harbor">休園日規定（2026/9/28 起調整）</dt>
-                  <dd class="text-muted mt-0.5">一般期間：<strong class="text-ink">週二、週三休園</strong><br/>寒暑假期間：<strong class="text-ink">週三休園</strong>（以官方最新公告為準）</dd>
-                </div>
-              </dl>
-            </article>
-
-            <!-- 卡片 2：地點與大眾運輸交通動線 -->
-            <article class="squircle-card bg-purecard p-6 border border-ink/10 reveal-item">
-              <div class="w-10 h-10 rounded-xl bg-harborlight text-white flex items-center justify-center font-bold mb-4">
-                <i class="ri-car-fill"></i>
-              </div>
-              <h3 class="text-lg font-extrabold text-ink">地點與交通方式</h3>
-              <div class="mt-4 space-y-3 text-sm">
-                <div class="p-3 rounded-xl bg-softcard flex items-center justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-bold text-muted">園區地址</p>
-                    <p class="font-bold text-ink mt-0.5">高雄市鳳山區武慶二路 221 號</p>
-                  </div>
-                  <button type="button" onclick="copyAddress()" class="squircle-btn px-3 py-2 bg-purecard hover:bg-harbor hover:text-white text-harbor text-xs font-bold border border-harbor/20 shrink-0 interactive-btn">
-                    複製地址
-                  </button>
-                </div>
-                <ul class="space-y-2 text-muted leading-relaxed">
-                  <li><strong class="text-ink">高雄輕軌：</strong>搭乘至 <strong class="text-harbor">C35 凱旋武昌站</strong>（步行約 1 分鐘達西側大門）或 <strong class="text-ink">C36 凱旋二聖站</strong>。</li>
-                  <li><strong class="text-ink">捷運轉乘：</strong>紅線凱旋站轉輕軌；橘線文化中心站轉乘公車。</li>
-                  <li><strong class="text-ink">市區公車：</strong>100 路至「鐵路機廠」站，或 26、37、82 路鄰近站點。</li>
-                  <li><strong class="text-ink">自行開車：</strong>國道 1 號高雄交流道下往鳳山接武慶二路（假日車位有限，建議搭輕軌）。</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- 卡片 3：互動式行前裝備防呆檢核表 -->
-            <article class="squircle-card bg-purecard p-6 border border-ink/10 reveal-item">
-              <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center font-bold mb-4">
-                <i class="ri-list-check-3"></i>
-              </div>
-              <h3 class="text-lg font-extrabold text-ink">出發前裝備防呆檢核表</h3>
-              <p class="text-xs text-muted mt-1">勾選確認随身裝備，避免到場因鞋款或護具不符無法遊玩：</p>
-              <div id="checklist-items" class="mt-4 space-y-2.5">
-                <label class="flex items-start gap-3 p-3 rounded-xl bg-softcard cursor-pointer hover:bg-softcard/80">
-                  <input type="checkbox" onchange="updateChecklistProgress()" class="checklist-box mt-0.5 w-5 h-5 accent-harbor rounded" />
-                  <span class="text-xs sm:text-sm text-ink leading-snug"><strong>包覆式布鞋／球鞋：</strong>跑酷練習場、抱石攀岩場嚴禁拖鞋與涼鞋。</span>
-                </label>
-                <label class="flex items-start gap-3 p-3 rounded-xl bg-softcard cursor-pointer hover:bg-softcard/80">
-                  <input type="checkbox" onchange="updateChecklistProgress()" class="checklist-box mt-0.5 w-5 h-5 accent-harbor rounded" />
-                  <span class="text-xs sm:text-sm text-ink leading-snug"><strong>安全帽與護具：</strong>欲體驗輪動坡道場須自備並正確配戴。</span>
-                </label>
-                <label class="flex items-start gap-3 p-3 rounded-xl bg-softcard cursor-pointer hover:bg-softcard/80">
-                  <input type="checkbox" onchange="updateChecklistProgress()" class="checklist-box mt-0.5 w-5 h-5 accent-harbor rounded" />
-                  <span class="text-xs sm:text-sm text-ink leading-snug"><strong>替換衣物與毛巾：</strong>玩熱帶森林沙坑、水霧噴泉廣場或流汗後更換。</span>
-                </label>
-                <label class="flex items-start gap-3 p-3 rounded-xl bg-softcard cursor-pointer hover:bg-softcard/80">
-                  <input type="checkbox" onchange="updateChecklistProgress()" class="checklist-box mt-0.5 w-5 h-5 accent-harbor rounded" />
-                  <span class="text-xs sm:text-sm text-ink leading-snug"><strong>飲用水與防曬用品：</strong>戶外綠帶活動隨時補充水分。</span>
-                </label>
-              </div>
-              <p id="checklist-status" class="mt-3 text-xs font-bold text-harbor">已完成 0 / 4 項行前防呆準備</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. 我的收藏清單（Saved Collection） -->
-      <section id="saved-section" aria-labelledby="saved-heading" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-berry">SAVED EXHIBITION ROUTE · 個人行程庫</p>
-            <h2 id="saved-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">我的收藏展區清單</h2>
-          </div>
-          <button type="button" id="clear-saved-btn" onclick="requestClearAllSaved()" disabled class="squircle-btn px-4 py-2.5 bg-softcard hover:bg-berry hover:text-white text-ink text-xs sm:text-sm font-bold interactive-btn">
-            清空全部收藏
-          </button>
-        </div>
-
-        <div id="saved-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- 由 JS 動態渲染收藏卡片或空狀態 -->
-        </div>
-      </section>
-
-    </div>
-
-    <!-- =========================================================
-         10. 獨立意見回饋表單視圖 (Independent Feedback Form View)
-         點擊頁尾或導航列「意見回饋」切換至此無干擾獨立畫面
-         ========================================================= -->
-    <section id="feedback-view" aria-labelledby="feedback-heading" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div class="mb-6">
-        <button type="button" onclick="attemptLeaveFeedback()" class="squircle-btn px-4 py-2.5 bg-softcard hover:bg-purecard text-ink text-sm font-bold inline-flex items-center gap-2 border border-ink/10 interactive-btn">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          <span>返回園區導覽</span>
-        </button>
-      </div>
-
-      <div class="squircle-card bg-purecard p-6 sm:p-8 border border-ink/10 shadow-sm">
-        <span class="inline-block px-3 py-1 rounded-full bg-harbor/10 text-harbor text-xs font-bold">
-          FEEDBACK & INQUIRY · 直達專題團隊信箱
-        </span>
-        <h1 id="feedback-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-2">疑問與建議回饋表單</h1>
-        <p class="text-sm text-muted mt-1.5 leading-relaxed">
-          歡迎針對高雄親子遊樂園區設施、網站操作體驗或資訊勘誤提出回饋。送出後系統將整理並回傳至專題信箱 <strong class="text-harbor">4B5J2059@gmail.com</strong>。
+      <div class="section-box" id="chaptersSection">
+        <div class="section-eyebrow">EXHIBITION CHAPTERS · 01 — 08</div>
+        <h2 class="section-h2">單元與分齡遊憩體驗</h2>
+        <p style="margin:0;color:var(--ink-muted);font-size:14px;" id="chapterStatusText">
+          目前顯示 8 個單元（含遮雨、球鞋與清場標記）
         </p>
 
-        <!-- 禁止敏感個資防呆警語 -->
-        <div class="mt-4 p-3.5 rounded-2xl bg-softcard border-l-4 border-terracotta text-xs text-ink leading-relaxed">
-          <strong>隱私保護與防呆聲明：</strong>無須填寫真實姓名、電話或住址。請勿在表單內輸入身分證字號、金融帳戶等敏感個人資料。
+        <div class="toolbar-row">
+          <div class="filter-pills" role="group" aria-label="展區篩選條件">
+            <button type="button" class="filter-btn is-active" data-filter="all">
+              <i class="ri-apps-2-line"></i><span>全區總覽 (8)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="rain">
+              <i class="ri-umbrella-line"></i><span>半室內可遮雨 (5)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="shoe">
+              <i class="ri-footprint-line"></i><span>須穿包覆球鞋 (2)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="climb">
+              <i class="ri-run-line"></i><span>攀爬與體能 (4)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="wheel">
+              <i class="ri-bike-line"></i><span>輪動與騎乘 (1)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="rail">
+              <i class="ri-train-line"></i><span>鐵道文化休憩 (1)</span>
+            </button>
+          </div>
+
+          <div class="search-input-wrap">
+            <i class="ri-search-line"></i>
+            <input type="search" id="chapterSearchInput" class="search-input" placeholder="搜尋天車、沙坑、攀岩..." aria-label="搜尋展區或設施名稱" />
+          </div>
         </div>
 
-        <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="mt-6 space-y-5" novalidate>
-          <!-- 使用者帳號欄位（支援已登入自動偵測帶入，且允許檢視修改） -->
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label for="fb-account" class="text-sm font-bold text-ink">
-                使用者帳號 <span class="text-berry" aria-hidden="true">*</span>
-              </label>
-              <span id="fb-auto-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-harbor/10 text-harbor">
-                <i class="ri-check-double-line"></i> 已自動偵測帶入登入帳號（可修改）
-              </span>
+        <div class="chapters-grid" id="chaptersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 互動導覽地圖（含第二張圖完整資訊） -->
+    <section id="view-map" class="page-view" aria-label="互動導覽地圖">
+      <div class="section-box">
+        <div class="section-eyebrow">INTERACTIVE WAYFINDING · 空間方位與出入口</div>
+        <h2 class="section-h2">園區互動導覽平面圖（高雄親子遊樂園 Kaohsiung Fun Park）</h2>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--ink-muted);">
+          點擊地圖上的圓形點位（1–28 號設施）或大門標記，即可彈出「氣泡卡片」檢視設施摘要、遮雨狀態與提醒（按 Esc 可關閉氣泡）。
+        </p>
+
+        <div class="tag-row">
+          <span class="info-chip"><i class="ri-building-2-line"></i>東側半室內鋼構廠房（可遮雨）</span>
+          <span class="info-chip"><i class="ri-plant-line"></i>西側戶外綠帶</span>
+          <span class="info-chip"><i class="ri-train-line"></i>中央鐵道走道</span>
+          <span class="info-chip"><i class="ri-ruler-2-line"></i>佔地約 1.5 公頃</span>
+          <span class="info-chip"><i class="ri-time-line"></i>每日上午9時至下午7時 · 開園：星期一、星期四至星期日（周二、三公休）</span>
+        </div>
+
+        <div class="map-overview-grid">
+          <div class="park-blueprint">
+            <div class="road-bar"><i class="ri-compass-line"></i> 指北針 N · 北側 · 武昌路方向（北側武昌路大門）</div>
+
+            <div class="gate-row" aria-label="園區大門與站點標記">
+              <button type="button" class="gate-pin" data-gate="北側大門">北側大門</button>
+              <button type="button" class="gate-pin" data-gate="停車場">停車場</button>
+              <button type="button" class="gate-pin" data-gate="輕軌凱旋武昌站">輕軌凱旋武昌站（C35 步行約1分）</button>
+              <button type="button" class="gate-pin" data-gate="西一大門">西一大門</button>
+              <button type="button" class="gate-pin" data-gate="西二大門">西二大門</button>
+              <button type="button" class="gate-pin" data-gate="東一大門">東一大門</button>
+              <button type="button" class="gate-pin" data-gate="東二大門">東二大門</button>
+              <button type="button" class="gate-pin" data-gate="南側大門">南側大門</button>
+              <button type="button" class="gate-pin" data-gate="移車台">移車台</button>
+              <button type="button" class="gate-pin" data-gate="武慶二路方向">東側 · 武慶二路方向（221號）</button>
             </div>
-            <input id="fb-account" name="account" type="text" required placeholder="請輸入您的 IG 帳號或自訂識別代號（例如：@khfunpark_visitor）" class="w-full h-12 px-4 rounded-2xl bg-warmbg border border-ink/20 text-sm text-ink placeholder:text-muted" />
-            <p id="fb-account-error" class="hidden text-xs font-bold text-berry mt-1.5" role="alert">請填寫使用者帳號或識別代號。</p>
-          </div>
 
-          <!-- 問題類型單選標籤 -->
-          <fieldset>
-            <legend class="text-sm font-bold text-ink mb-2">
-              回饋問題類型 <span class="text-berry" aria-hidden="true">*</span>
-            </legend>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <label class="cursor-pointer">
-                <input type="radio" name="fb-type" value="場域與設施疑問" checked class="sr-only peer" />
-                <div class="squircle-btn px-3.5 py-3 bg-warmbg border border-ink/15 text-xs sm:text-sm font-bold text-center text-ink peer-checked:bg-harbor peer-checked:text-white peer-checked:border-harbor transition-colors">
-                  場域與設施疑問
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="fb-type" value="網站操作建議" class="sr-only peer" />
-                <div class="squircle-btn px-3.5 py-3 bg-warmbg border border-ink/15 text-xs sm:text-sm font-bold text-center text-ink peer-checked:bg-harbor peer-checked:text-white peer-checked:border-harbor transition-colors">
-                  網站操作建議
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="fb-type" value="資訊勘誤回報" class="sr-only peer" />
-                <div class="squircle-btn px-3.5 py-3 bg-warmbg border border-ink/15 text-xs sm:text-sm font-bold text-center text-ink peer-checked:bg-harbor peer-checked:text-white peer-checked:border-harbor transition-colors">
-                  資訊勘誤回報
-                </div>
-              </label>
+            <div class="park-inner-zones">
+              <div class="zone-box west">
+                <div class="zone-heading"><i class="ri-sun-line"></i>西側戶外活動綠帶</div>
+                <div style="font-size:12px;color:var(--ink-muted);">沙坑 · 彈跳床 · 水霧 · 輪動坡道</div>
+                <div class="node-cluster" id="westNodes"></div>
+              </div>
+
+              <div class="zone-box rail">
+                <div class="zone-heading"><i class="ri-train-line"></i>中央鐵道走道／中央走廊</div>
+                <div style="font-size:12px;color:var(--ink-muted);">軌道紋理 · 巡道車 · 服務台 · 歷史展示</div>
+                <div class="node-cluster" id="centerNodes"></div>
+              </div>
+
+              <div class="zone-box east">
+                <div class="zone-heading"><i class="ri-umbrella-line"></i>東側挑高半室內廠房</div>
+                <div style="font-size:12px;color:var(--ink-muted);">遮陽避雨 · 鋼構桁架 · 室內設施</div>
+                <div class="node-cluster" id="eastNodes"></div>
+              </div>
             </div>
-          </fieldset>
 
-          <!-- 具體內容填寫框 -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="fb-message" class="text-sm font-bold text-ink">
-                疑問或建議內容 <span class="text-berry" aria-hidden="true">*</span>
-              </label>
-              <span id="fb-char-count" class="text-xs text-muted font-medium">0 / 500 字</span>
+            <div class="road-bar"><i class="ri-road-map-line"></i> 南側 · 二聖路方向（南側二聖路大門 / 往二聖路停車場 / 輕軌 C36 凱旋二聖站方向）</div>
+
+            <div class="bubble-card" id="mapBubbleCard" role="region" aria-live="polite">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong id="bubbleTitle" style="font-size:16px;">點擊圓形點位或大門查看詳細資訊</strong>
+                <button type="button" class="pill-btn" id="closeBubbleBtn" style="padding:4px 10px;font-size:12px;">
+                  <i class="ri-close-line"></i><span>關閉 (Esc)</span>
+                </button>
+              </div>
+              <p id="bubbleBody" style="margin:6px 0 0;font-size:13.5px;">
+                您可點選 1 至 28 號設施點位、8 大策展主點位或各大門，了解位置、遮雨狀態與安全提醒。
+              </p>
             </div>
-            <textarea id="fb-message" name="message" rows="5" maxlength="500" required oninput="updateFeedbackCharCount(this.value)" placeholder="請具體描述您的問題或建議，例如：想確認週末輪動坡道場的開放梯次，或建議新增夜間光影照片..." class="w-full p-4 rounded-2xl bg-warmbg border border-ink/20 text-sm text-ink placeholder:text-muted leading-relaxed"></textarea>
-            <p id="fb-message-error" class="hidden text-xs font-bold text-berry mt-1.5" role="alert">請輸入具體的疑問或建議內容。</p>
           </div>
 
-          <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
-            <button type="submit" id="fb-submit-btn" class="w-full sm:flex-1 squircle-btn h-12 px-6 bg-berry hover:bg-berry/90 text-white font-bold text-sm sm:text-base shadow-lg shadow-berry/20 interactive-btn">
-              送出回饋至 4B5J2059@gmail.com
-            </button>
-            <button type="button" onclick="attemptLeaveFeedback()" class="w-full sm:w-auto squircle-btn h-12 px-5 bg-softcard hover:bg-ink/10 text-ink font-semibold text-sm interactive-btn">
-              取消返回
-            </button>
-          </div>
-        </form>
+          <aside class="handbook-card">
+            <h3 style="margin:0 0 10px;font-size:17px;font-weight:900;">
+              <i class="ri-route-line"></i> 1 出入口與動線建議
+            </h3>
+            <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:8px;">
+              <li><strong>搭輕軌最省力：</strong>於 <strong>C35 凱旋武昌站</strong> 下車，步行約 1 分鐘即達西一大門／西二大門。</li>
+              <li><strong>遇雨天直接往東側走：</strong>東側挑高鋼構廠房具遮棚，下雨天仍可體驗天車雲朵網、抱石與積木場。</li>
+            </ul>
 
-        <!-- 送出成功回傳狀態面板 -->
-        <div id="fb-success-panel" class="hidden mt-6 p-6 rounded-2xl bg-softcard border border-harbor/20 text-center space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-harbor text-white mx-auto flex items-center justify-center text-xl font-bold">
-            ✓
-          </div>
-          <h2 class="text-xl font-extrabold text-ink">感謝您的回饋！資料已準備傳送</h2>
-          <p id="fb-success-summary" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
-          <div class="flex flex-wrap justify-center gap-3 pt-2">
-            <a id="fb-mailto-trigger" href="mailto:4B5J2059@gmail.com" class="squircle-btn px-5 py-3 bg-berry text-white text-sm font-bold inline-flex items-center gap-2 interactive-btn">
-              <span>開啟郵件程式確認寄出</span>
-            </a>
-            <button type="button" onclick="resetFeedbackForm(); switchView('guide'); scrollToTopSmooth();" class="squircle-btn px-5 py-3 bg-purecard text-ink text-sm font-bold border border-ink/15 interactive-btn">
-              返回園區首頁
-            </button>
+            <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;">點選設施在地圖上定位</h3>
+            <div class="locate-chips" id="chapterLocateChips"></div>
+          </aside>
+        </div>
+
+        <div style="margin-top:26px;">
+          <div class="section-eyebrow">PARK FACILITIES · 1 — 28 完整設施索引</div>
+          <h3 class="section-h2" style="font-size:22px;">設施說明（半室外區 & 室內區 · 共 28 項）</h3>
+          <div class="facilities-28-grid">
+            <div class="zone-list-card semi">
+              <div class="zone-heading"><i class="ri-plant-line"></i> 半室外區與場域服務（編號 1–15）</div>
+              <ul class="facility-num-list" id="semiOutdoorList"></ul>
+            </div>
+            <div class="zone-list-card indoor">
+              <div class="zone-heading"><i class="ri-home-smile-2-line"></i> 室內區與休憩服務（編號 16–28）</div>
+              <ul class="facility-num-list" id="indoorList"></ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- TAB 3: AI 導覽智慧問答 -->
+    <section id="view-ai" class="page-view" aria-label="AI 導覽智慧問答">
+      <div class="section-box">
+        <div class="section-eyebrow"><i class="ri-sparkling-line"></i> THE SAGE AI CONCIERGE · 智慧導覽助手</div>
+        <h2 class="section-h2">行前疑問？直接問 AI 導覽</h2>
+        <p style="margin:0 0 8px;font-size:14px;">
+          內建《高雄親子遊樂園區研究書》知識庫，即時解答遮雨區域、清場時段、鞋襪規範與輕軌動線。
+        </p>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);">
+          <strong>提醒：</strong>請勿輸入身分證、電話或地址等敏感個資；AI 回覆僅供參考，實際規則以現場公告為準。
+        </p>
+
+        <div style="font-size:13px;font-weight:800;">熱門快問（點擊立即查詢）：</div>
+        <div class="quick-prompts">
+          <button type="button" class="pill-btn sky quick-q" data-q="下雨天哪些區域可以玩？">
+            <i class="ri-umbrella-line"></i><span>下雨天哪些區域可以玩？</span>
+          </button>
+          <button type="button" class="pill-btn peach quick-q" data-q="幾點有清場與休園日？">
+            <i class="ri-time-line"></i><span>幾點有清場與休園日？</span>
+          </button>
+          <button type="button" class="pill-btn mint quick-q" data-q="搭輕軌怎麼走最近？">
+            <i class="ri-train-line"></i><span>搭輕軌怎麼走最近？</span>
+          </button>
+          <button type="button" class="pill-btn rose quick-q" data-q="哪些設施一定要穿球鞋？">
+            <i class="ri-footprint-line"></i><span>哪些設施一定要穿球鞋？</span>
+          </button>
+        </div>
+
+        <div class="chat-box" id="aiChatBox" role="log" aria-live="polite">
+          <div class="chat-msg bot">
+            <strong>AI 導覽助手：</strong><br />
+            您好！歡迎來到高雄親子遊樂園區數位導覽平台。您可以點擊上方快問，或輸入想了解的設施、適齡建議、交通與行前規範。
+          </div>
+        </div>
+
+        <form class="chat-form" id="aiChatForm">
+          <input type="text" id="aiChatInput" placeholder="例如：帶 4 歲小孩適合玩哪幾區？有水霧廣場嗎？" aria-label="輸入您想詢問的園區問題" required />
+          <button type="submit" class="pill-btn rose" style="padding:10px 18px;">
+            <i class="ri-send-plane-2-line"></i><span>送出提問</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: 行前指南與清單 -->
+    <section id="view-handbook" class="page-view" aria-label="行前指南與清單">
+      <div class="section-box">
+        <div class="section-eyebrow">THE SAGE HANDBOOK · 出遊準備與交通總表</div>
+        <h2 class="section-h2">行前指南與場域行前檢核</h2>
+
+        <div class="handbook-grid">
+          <div class="handbook-card">
+            <h3 style="margin:0 0 10px;font-size:17px;font-weight:900;">
+              <i class="ri-calendar-check-line"></i> 開放時間與休園
+            </h3>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:8px;">
+              <li><strong>每日開放時段：</strong>09:00 － 19:00（全區免費開放）</li>
+              <li><strong>中午清場整理（防撲空）：</strong>12:00 － 13:10 部分管制設施暫停開放（下午約 18:50 截止排隊）。</li>
+              <li><strong>休園日規定（2026/9/28 起調整）：</strong>一般期間：<strong>週二、週三休園</strong>；寒暑假期間：<strong>週三休園</strong>（以官方最新公告為準）。</li>
+            </ul>
+          </div>
+
+          <div class="handbook-card">
+            <h3 style="margin:0 0 10px;font-size:17px;font-weight:900;">
+              <i class="ri-map-pin-range-line"></i> 地點與交通方式
+            </h3>
+            <p style="margin:0 0 8px;font-size:13.5px;">
+              <strong>園區地址：</strong><span id="parkAddressText">高雄市鳳山區武慶二路 221 號</span>
+              <button type="button" class="pill-btn sky" id="copyAddressBtn" style="padding:4px 10px;font-size:12px;margin-left:6px;">
+                <i class="ri-file-copy-line"></i><span>複製地址</span>
+              </button>
+            </p>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:6px;">
+              <li><strong>高雄輕軌：</strong>搭乘至 <strong>C35 凱旋武昌站</strong>（步行約 1 分鐘達西側大門）或 <strong>C36 凱旋二聖站</strong>。</li>
+              <li><strong>捷運轉乘：</strong>紅線凱旋站轉輕軌；橘線文化中心站轉乘公車。</li>
+              <li><strong>市區公車：</strong>100 路至「鐵路機廠」站，或 26、37、82 路鄰近站點。</li>
+              <li><strong>自行開車：</strong>國道 1 號高雄交流道下往鳳山接武慶二路（假日車位有限，建議搭輕軌）。</li>
+            </ul>
+          </div>
+
+          <div class="handbook-card">
+            <h3 style="margin:0 0 8px;font-size:17px;font-weight:900;">
+              <i class="ri-checkbox-multiple-line"></i> 出發前裝備防呆檢核表
+            </h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted);">
+              勾選確認隨身裝備，避免到場因鞋款或護具不符無法遊玩：
+            </p>
+            <label class="checklist-item">
+              <input type="checkbox" class="gear-check" />
+              <span><strong>包覆式布鞋／球鞋：</strong>跑酷練習場、抱石攀岩場嚴禁拖鞋與涼鞋。</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="gear-check" />
+              <span><strong>安全帽與護具：</strong>欲體驗輪動坡道場須自備並正確配戴。</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="gear-check" />
+              <span><strong>替換衣物與毛巾：</strong>玩熱帶森林沙坑、水霧噴泉廣場或流汗後更換。</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="gear-check" />
+              <span><strong>飲用水與防曬用品：</strong>戶外綠帶活動隨時補充水分。</span>
+            </label>
+            <div class="progress-pill" id="gearProgressBadge">
+              <i class="ri-shield-star-line"></i><span>已完成 0 / 4 項行前防呆準備</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 疑問與建議回饋表單 -->
+    <section id="view-feedback" class="page-view" aria-label="疑問與建議回饋表單">
+      <div class="section-box" style="max-width:740px;margin:0 auto 24px;">
+        <div class="section-eyebrow">VISITOR FEEDBACK · 疑問與建議</div>
+        <h2 class="section-h2">疑問與建議回饋表單</h2>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:10px 14px;background:var(--sky-soft);border:2px solid var(--line-dark);border-radius:16px;">
+          <span style="font-size:13.5px;">目前狀態：<strong id="feedbackLoginHint">未登入訪客模式</strong></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="pill-btn" id="loginStatusBtn">
+              <i class="ri-user-line"></i><span id="loginBtnLabel">登入</span>
+            </button>
+            <button type="button" class="pill-btn peach" id="toggleDemoLoginBtn">
+              <i class="ri-user-switch-line"></i><span>切換測試帳號</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="feedbackForm">
+          <div class="form-field">
+            <label for="fbNickname">稱呼或帳號</label>
+            <input type="text" id="fbNickname" placeholder="例如：親子同行訪客" required />
+          </div>
+          <div class="form-field">
+            <label for="fbTopic">回饋類別</label>
+            <select id="fbTopic">
+              <option value="設施與安全規範">設施與安全規範</option>
+              <option value="開放時間與清場">開放時間與清場</option>
+              <option value="交通與無障礙動線">交通與無障礙動線</option>
+              <option value="網頁導覽建議">網頁導覽建議</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fbMessage">問題或建議內容</label>
+            <textarea id="fbMessage" rows="4" placeholder="請輸入您的問題或建議（請勿填寫身分證字號、電話或住址等個資）" required></textarea>
+          </div>
+          <button type="submit" class="pill-btn mint" style="padding:10px 18px;">
+            <i class="ri-check-line"></i><span>送出回饋</span>
+          </button>
+        </form>
+
+        <div id="feedbackResultBox" class="bubble-card" style="display:none;background:var(--mint-soft);"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 我的收藏展區清單 -->
+    <section id="view-favorites" class="page-view" aria-label="我的收藏展區清單">
+      <div class="section-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="section-eyebrow">SAVED EXHIBITION ROUTE · 個人行程庫</div>
+            <h2 class="section-h2">我的收藏展區清單</h2>
+          </div>
+          <button type="button" class="pill-btn rose" id="clearAllFavsBtn">
+            <i class="ri-delete-bin-line"></i><span>清空全部收藏</span>
+          </button>
+        </div>
+
+        <div id="favoritesContainer" style="margin-top:16px;"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- =========================================================
-       11. 頁尾 (Footer Architecture)：柔米灰底色 + F-Pattern + 法律文件 + 一鍵回首屏
-       ========================================================= -->
-  <footer class="bg-softcard border-t border-ink/10 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <!-- 頂部：品牌定位與一鍵滾動回首屏按鈕 -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-ink/10">
+  <!-- Modal for Chapter Details & Safety Rules -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-harbor">KAOHSIUNG FAMILY FUN PARK · DIGITAL CURATION</p>
-          <p class="text-xl font-extrabold text-ink mt-1">高雄親子遊樂園區數位導覽平台</p>
+          <div class="section-eyebrow" id="modalEyebrow"></div>
+          <h3 id="modalTitle" style="margin:4px 0 0;font-size:20px;font-weight:900;"></h3>
         </div>
-
-        <!-- 底部一鍵滾動回首屏按鈕 -->
-        <button type="button" id="scroll-top-btn" onclick="scrollToTopSmooth()" class="squircle-btn px-5 py-3 bg-purecard hover:bg-harbor hover:text-white text-harbor font-bold text-sm border border-harbor/20 shadow-xs inline-flex items-center justify-center gap-2 self-start sm:self-auto interactive-btn" aria-label="一鍵滾動回到頁面首屏頂部">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-          <span>回首屏</span>
+        <button type="button" class="pill-btn" id="closeModalBtn">
+          <i class="ri-close-line"></i><span>關閉</span>
         </button>
       </div>
+      <div id="modalContent" style="margin-top:14px;font-size:14px;"></div>
+    </div>
+  </div>
 
-      <!-- 三欄式 F-Pattern 頁尾內容 -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-b border-ink/10">
-        <!-- 欄 1：場域關鍵資訊與防呆摘要卡 -->
-        <div class="space-y-2.5 text-sm">
-          <h2 class="font-extrabold text-ink text-base">場域資訊與摘要</h2>
-          <p class="text-muted"><strong class="text-ink">地址：</strong>高雄市鳳山區武慶二路 221 號</p>
-          <p class="text-muted"><strong class="text-ink">開放時間：</strong>09:00－19:00（12:00－13:10 中午清場）</p>
-          <p class="text-muted"><strong class="text-ink">休園規定：</strong>一般週二、週三休園；寒暑假週三休園</p>
-          <p class="text-xs text-harbor font-semibold pt-1">資料更新基準：2026 年 11 月（以官方最新公告為準）</p>
-        </div>
+  <!-- Translucent Back-to-Home Floating Button -->
+  <button type="button" class="float-home-btn" id="floatBackHomeBtn" title="回到首頁" aria-label="回到首頁">
+    <i class="ri-arrow-up-line"></i>
+  </button>
 
-        <!-- 欄 2：站內快捷導覽 -->
-        <div class="space-y-2 text-sm">
-          <h2 class="font-extrabold text-ink text-base">站內快速導覽</h2>
-          <ul class="space-y-1">
-            <li><button type="button" onclick="navigateSection('zones-section')" class="py-2 text-left text-muted hover:text-harbor font-semibold">→ 分齡設施探索</button></li>
-            <li><button type="button" onclick="navigateSection('map-section')" class="py-2 text-left text-muted hover:text-harbor font-semibold">→ 園區互動導覽平面圖</button></li>
-            <li><button type="button" onclick="navigateSection('ai-section')" class="py-2 text-left text-muted hover:text-harbor font-semibold">→ AI 導覽智慧問答</button></li>
-            <li><button type="button" onclick="navigateSection('checklist-section')" class="py-2 text-left text-muted hover:text-harbor font-semibold">→ 行前指南與行前裝備檢核</button></li>
-            <li><button type="button" onclick="openFeedbackView()" class="py-2 text-left text-berry hover:underline font-bold">→ 疑問與建議回饋表單</button></li>
-          </ul>
-        </div>
+  <!-- Fixed Bottom Navigation Bar with Sliding Indicator -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="底部快速導覽列">
+    <div class="bottom-nav-inner" id="bottomNavInner">
+      <div class="bottom-slider" id="bottomNavSlider" aria-hidden="true"></div>
+      <button type="button" class="bottom-nav-btn" data-tab="explore">
+        <i class="ri-compass-3-line"></i><span>探索</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="map">
+        <i class="ri-map-2-line"></i><span>地圖</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="ai">
+        <i class="ri-robot-2-line"></i><span>AI 問答</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="handbook">
+        <i class="ri-guide-line"></i><span>指南</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="favorites">
+        <i class="ri-heart-3-line"></i><span>收藏 (<span id="favCountBadge">0</span>)</span>
+      </button>
+    </div>
+  </nav>
 
-        <!-- 欄 3：社群外連與四份獨立法律／說明文件 -->
-        <div class="space-y-3 text-sm">
-          <h2 class="font-extrabold text-ink text-base">社群連動與官方參考</h2>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://www.instagram.com/khfunpark.stu" target="_blank" rel="noopener noreferrer" class="squircle-btn px-3.5 py-2.5 bg-purecard hover:bg-berry hover:text-white text-ink text-xs font-bold border border-ink/10 inline-flex items-center gap-1.5 interactive-btn">
-              <span>IG @khfunpark.stu</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://khh.travel/zh-tw/attractions/detail/1338/" target="_blank" rel="noopener noreferrer" class="squircle-btn px-3.5 py-2.5 bg-purecard hover:bg-harbor hover:text-white text-ink text-xs font-bold border border-ink/10 inline-flex items-center gap-1.5 interactive-btn">
-              <span>高雄旅遊網官方頁</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <h3 class="font-extrabold text-ink text-sm pt-2">網站規範與法律聲明文件</h3>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openLegalModal('guide')" class="squircle-btn px-3 py-2 bg-purecard hover:bg-harbor hover:text-white text-ink text-xs font-semibold border border-ink/10 text-left interactive-btn">
-              一、網站使用說明
-            </button>
-            <button type="button" onclick="openLegalModal('terms')" class="squircle-btn px-3 py-2 bg-purecard hover:bg-harbor hover:text-white text-ink text-xs font-semibold border border-ink/10 text-left interactive-btn">
-              二、使用規範與免責
-            </button>
-            <button type="button" onclick="openLegalModal('privacy')" class="squircle-btn px-3 py-2 bg-purecard hover:bg-harbor hover:text-white text-ink text-xs font-semibold border border-ink/10 text-left interactive-btn">
-              三、隱私權政策
-            </button>
-            <button type="button" onclick="openLegalModal('copyright')" class="squircle-btn px-3 py-2 bg-purecard hover:bg-harbor hover:text-white text-ink text-xs font-semibold border border-ink/10 text-left interactive-btn">
-              四、版權宣告
-            </button>
-          </div>
+  <!-- Footer with Extra Bottom Clearance for Bottom Nav -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div>
+        <div class="section-eyebrow">KAOHSIUNG FAMILY FUN PARK · DIGITAL CURATION</div>
+        <h3 style="margin:4px 0 8px;font-size:17px;font-weight:900;">高雄親子遊樂園區數位導覽平台</h3>
+        <button type="button" class="pill-btn sky" id="footerBackTopBtn" style="margin-bottom:10px;">
+          <i class="ri-arrow-up-circle-line"></i><span>回首屏</span>
+        </button>
+        <div style="font-size:13px;">
+          <div><strong>地址：</strong>高雄市鳳山區武慶二路 221 號</div>
+          <div><strong>開放時間：</strong>09:00－19:00（12:00－13:10 中午清場）</div>
+          <div><strong>休園規定：</strong>一般週二、週三休園；寒暑假週三休園</div>
+          <div style="color:var(--ink-muted);margin-top:4px;">資料更新基準：2026 年 11 月（以官方最新公告為準）</div>
         </div>
       </div>
 
-      <!-- 精簡版免責與版權文字 -->
-      <div class="pt-6 text-xs text-muted leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p>
-          © 2026 高雄親子遊樂園區數位導覽平台（IG: @khfunpark.stu）｜大學專題與作品展示專案，<strong>非高雄市政府或台鐵官方網站</strong>。園區開放時間、休園日與安全規範請以高雄市政府最新公告及現場指示為準；AI 導覽回覆僅供參考。未經授權嚴禁重製或用於商業用途。
-        </p>
-        <span class="shrink-0 px-2.5 py-1 rounded-lg bg-purecard text-harbor font-bold border border-harbor/15">
-          WCAG 2.1 AA · Keyboard Ready
-        </span>
+      <div>
+        <h4 style="margin:0;font-size:15px;font-weight:900;">站內快速導覽</h4>
+        <ul class="footer-links-list">
+          <li><a href="#explore" data-switch-tab="explore"><i class="ri-arrow-right-line"></i> 分齡設施探索</a></li>
+          <li><a href="#map" data-switch-tab="map"><i class="ri-arrow-right-line"></i> 園區互動導覽平面圖</a></li>
+          <li><a href="#ai" data-switch-tab="ai"><i class="ri-arrow-right-line"></i> AI 導覽智慧問答</a></li>
+          <li><a href="#handbook" data-switch-tab="handbook"><i class="ri-arrow-right-line"></i> 行前指南與行前裝備檢核</a></li>
+          <li><a href="#feedback" data-switch-tab="feedback"><i class="ri-arrow-right-line"></i> 疑問與建議回饋表單</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="margin:0;font-size:15px;font-weight:900;">社群連動與官方參考</h4>
+        <div class="legal-btns" style="margin-bottom:14px;">
+          <a class="pill-btn rose" href="https://www.instagram.com/khfunpark.stu/" target="_blank" rel="noopener noreferrer">
+            <i class="ri-instagram-line"></i><span>IG @khfunpark.stu</span><i class="ri-arrow-right-up-line"></i>
+          </a>
+          <a class="pill-btn sky" href="https://khh.travel/" target="_blank" rel="noopener noreferrer">
+            <i class="ri-external-link-line"></i><span>高雄旅遊網官方頁</span><i class="ri-arrow-right-up-line"></i>
+          </a>
+        </div>
+
+        <h4 style="margin:0;font-size:15px;font-weight:900;">網站規範與法律聲明文件</h4>
+        <div class="legal-btns">
+          <button type="button" class="pill-btn legal-doc-btn" data-doc="usage">一、網站使用說明</button>
+          <button type="button" class="pill-btn legal-doc-btn" data-doc="terms">二、使用規範與免責</button>
+          <button type="button" class="pill-btn legal-doc-btn" data-doc="privacy">三、隱私權政策</button>
+          <button type="button" class="pill-btn legal-doc-btn" data-doc="copyright">四、版權宣告</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-note">
+      <div>
+        © 2026 高雄親子遊樂園區數位導覽平台（IG: @khfunpark.stu）｜大學專題與作品展示專案，<strong>非高雄市政府或台鐵官方網站</strong>。園區開放時間、休園日與安全規範請以高雄市政府最新公告及現場指示為準；AI 導覽回覆僅供參考。未經授權嚴禁重製或用於商業用途。
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;font-weight:700;">
+        <span><i class="ri-accessibility-line"></i> WCAG 2.1 AA · Keyboard Ready</span>
+        <span id="footerAuthStatus"><i class="ri-user-unfollow-line"></i> 已切換為未登入訪客模式</span>
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================
-       12. 彈窗與回饋系統 (Modals, Focus Trap & Toast)
-       ========================================================= -->
-
-  <!-- (A) 展區詳情 Modal -->
-  <div id="zone-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-zone-title" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="modal-bounce bg-purecard squircle-card max-w-lg w-full p-6 sm:p-7 border border-ink/10 shadow-2xl max-h-[88vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="modal-zone-chapter" class="text-xs font-extrabold uppercase tracking-wider text-harborlight">CHAPTER 01</span>
-          <h3 id="modal-zone-title" class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">展區標題</h3>
-        </div>
-        <button type="button" onclick="closeModal('zone-detail-modal')" class="squircle-btn w-11 h-11 bg-softcard hover:bg-ink/10 text-ink flex items-center justify-center font-bold" aria-label="關閉展區詳情視窗">
-          <i class="ri-close-line"></i>
-        </button>
-      </div>
-
-      <div id="modal-zone-tags" class="flex flex-wrap gap-2 mt-3"></div>
-
-      <p id="modal-zone-desc" class="text-sm text-ink leading-relaxed mt-4"></p>
-
-      <div class="mt-4 p-4 rounded-2xl bg-softcard space-y-2 text-xs sm:text-sm">
-        <p class="font-extrabold text-harbor">🛡 安全與規範：</p>
-        <p id="modal-zone-safety" class="text-ink leading-relaxed"></p>
-      </div>
-
-      <div class="mt-6 flex flex-wrap items-center gap-2.5">
-        <button type="button" id="modal-zone-save-btn" class="squircle-btn flex-1 px-4 py-3 bg-softcard text-ink font-bold text-sm interactive-btn">
-          <i class="ri-add-line"></i>加入收藏
-        </button>
-        <button type="button" id="modal-zone-ai-btn" class="squircle-btn flex-1 px-4 py-3 bg-berry text-white font-bold text-sm interactive-btn">
-          問 AI 此展區細節
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- (B) 確認對話框（回彈效果，預設焦點在取消鍵） -->
-  <div id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="modal-bounce bg-purecard squircle-card max-w-sm w-full p-6 border border-ink/10 shadow-2xl">
-      <h3 id="confirm-title" class="text-lg font-extrabold text-ink">確認執行此操作？</h3>
-      <p id="confirm-desc" class="text-sm text-muted mt-2 leading-relaxed">此操作無法復原。</p>
-      <div class="mt-6 flex items-center justify-end gap-2.5">
-        <button type="button" id="confirm-cancel-btn" onclick="closeConfirmModal()" class="squircle-btn px-5 py-2.5 bg-harbor text-white text-sm font-bold interactive-btn">
-          取消保留
-        </button>
-        <button type="button" id="confirm-ok-btn" class="squircle-btn px-5 py-2.5 bg-softcard hover:bg-berry hover:text-white text-ink text-sm font-bold interactive-btn">
-          確定執行
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- (C) 四份獨立法律／使用說明文件檢視 Modal -->
-  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="modal-bounce bg-purecard squircle-card max-w-2xl w-full p-6 sm:p-8 border border-ink/10 shadow-2xl max-h-[86vh] flex flex-col">
-      <div class="flex items-start justify-between gap-3 pb-4 border-b border-ink/10">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-harbor">OFFICIAL DOCUMENT · 平台規範</span>
-          <h3 id="legal-modal-title" class="text-xl font-extrabold text-ink mt-0.5">文件標題</h3>
-        </div>
-        <button type="button" onclick="closeModal('legal-modal')" class="squircle-btn w-11 h-11 bg-softcard hover:bg-ink/10 text-ink flex items-center justify-center font-bold" aria-label="關閉條款檢視視窗">
-          <i class="ri-close-line"></i>
-        </button>
-      </div>
-      <div id="legal-modal-body" class="py-5 overflow-y-auto space-y-4 text-sm text-ink leading-relaxed">
-        <!-- 動態載入對應的獨立法律／使用說明全文 -->
-      </div>
-      <div class="pt-4 border-t border-ink/10 flex justify-end">
-        <button type="button" onclick="closeModal('legal-modal')" class="squircle-btn px-6 py-2.5 bg-harbor text-white text-sm font-bold interactive-btn">
-          我已瞭解並關閉
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- (D) 輕提示 (Toast Notification，避開手機底部安全區) -->
-  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-6 inset-x-0 z-50 pointer-events-none flex justify-center px-4">
-    <div id="toast-box" class="opacity-0 translate-y-4 transition-all duration-200 bg-ink text-warmbg px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 max-w-md">
-      <span class="w-2 h-2 rounded-full bg-berry shrink-0"></span>
-      <span id="toast-text">提示訊息</span>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       JavaScript 互動核心邏輯與資料知識庫
-       ========================================================= -->
   <script>
-    // 1. 高雄親子遊樂園區 8 大策展篇章完整資料（依據研究書與 PDF 規範）
-    const ZONES_DATA = [
+    const CHAPTERS_DATA = [
       {
-        id: 'z1',
-        chapter: 'CHAPTER 01',
-        name: '天車雲朵網遊藝裝置',
-        zoneArea: '東側半室內廠房',
-        categories: ['indoor', 'climb'],
-        rainCover: true,
-        needsSneakers: false,
-        hasClearance: true,
-        ageRange: '建議 6 歲以上及青少年',
-        tagline: '結合舊機廠天車鋼構與高空白色繩網，兼具挑高空間張力與攀爬挑戰。',
-        description: '保留台鐵高雄機廠原有的天車軌道與高挑鋼構桁架，將工業結構轉化為懸吊式白色雲朵攀爬網。光影從廠房屋頂灑落，既是年輕族群拍攝建築感美照的焦點，也是大童挑戰空間平衡的熱門裝置。',
-        safety: '採現場排隊與梯次輪替管制（每場約 10 分鐘、中間 5 分鐘清場整理）；中午 12:00－13:10 清場時段暫停開放，下午約 18:50 截止排隊。',
-        mapX: 73,
-        mapY: 31
+        id: 1,
+        code: "CHAPTER 01 · 東側半室內廠房",
+        title: "天車雲朵網遊藝裝置",
+        age: "建議 6 歲以上及青少年",
+        desc: "結合舊機廠天車鋼構與高空白色繩網，兼具挑高空間張力與攀爬挑戰。",
+        zone: "east",
+        rain: true,
+        shoe: false,
+        clear: true,
+        categories: ["rain", "climb"],
+        safety: "請遵守現場人員引導與攀網人數管制，12:00－13:10 進行中午清場整理。"
       },
       {
-        id: 'z2',
-        chapter: 'CHAPTER 02',
-        name: '天車主題遊戲區',
-        zoneArea: '東側半室內廠房',
-        categories: ['indoor', 'climb'],
-        rainCover: true,
-        needsSneakers: false,
-        hasClearance: true,
-        ageRange: '建議 3－12 歲親子共遊',
-        tagline: '低空探索管線與多層次溜滑梯，晴雨皆可安心放電的半室內基地。',
-        description: '以機廠天車造型為靈感，串聯立體攀爬網管、鑽籠與溜滑梯动線，位於東側大型挑高遮棚下方，能有效阻隔高雄艷陽與午後陣雨。',
-        safety: '家長請於滑梯出口與攀爬網下方陪同留意；中午 12:00－13:10 為清潔整理時段，部分管制動線暫停。',
-        mapX: 74,
-        mapY: 50
+        id: 2,
+        code: "CHAPTER 02 · 東側半室內廠房",
+        title: "天車主題遊戲區",
+        age: "建議 3－12 歲親子共遊",
+        desc: "低空探索管線與多層次溜滑梯，晴雨皆可安心放電的半室內基地。",
+        zone: "east",
+        rain: true,
+        shoe: false,
+        clear: true,
+        categories: ["rain", "climb"],
+        safety: "幼童遊玩請由家長陪同照看，溜滑梯請依序排隊、勿逆向攀爬，12:00－13:10 清場。"
       },
       {
-        id: 'z3',
-        chapter: 'CHAPTER 03',
-        name: '跑酷練習場',
-        zoneArea: '東側半室內廠房',
-        categories: ['indoor', 'climb', 'sneakers'],
-        rainCover: true,
-        needsSneakers: true,
-        hasClearance: true,
-        ageRange: '建議 6 歲以上及青年族群',
-        tagline: '幾何跳躍平台與跨越關卡，展現 The Explorer 肢體探索精神。',
-        description: '專為跑跳、跨越與敏捷協調設計的現代體能關卡，線條俐落具設計感，吸引青少年與青年族群挑戰動作協調。',
-        safety: '【強制防呆規定】須穿著包覆性佳的布鞋或球鞋，嚴禁穿拖鞋、涼鞋或赤腳入場；設有單次人數與梯次管制，中午 12:00－13:10 清場不開放。',
-        mapX: 72,
-        mapY: 67
+        id: 3,
+        code: "CHAPTER 03 · 東側半室內廠房",
+        title: "跑酷練習場",
+        age: "建議 6 歲以上及青年族群",
+        desc: "幾何跳躍平台與跨越關卡，展現 The Explorer 肢體探索精神。",
+        zone: "east",
+        rain: true,
+        shoe: true,
+        clear: true,
+        categories: ["rain", "shoe", "climb"],
+        safety: "須穿包覆式球鞋／布鞋，嚴禁拖鞋與涼鞋；評估自身體能循序挑戰，12:00－13:10 清場。"
       },
       {
-        id: 'z4',
-        chapter: 'CHAPTER 04',
-        name: '抱石攀岩場',
-        zoneArea: '東側半室內廠房',
-        categories: ['indoor', 'climb', 'sneakers'],
-        rainCover: true,
-        needsSneakers: true,
-        hasClearance: true,
-        ageRange: '建議 5 歲以上及成人',
-        tagline: '低高度多路線色彩岩點牆面，訓練專注力與肌耐力。',
-        description: '無需繩索的低高度橫向與向上抱石牆，下方鋪設厚實安全軟墊，依岩點配置不同難度路線，適合親子與朋友同場挑戰。',
-        safety: '【強制防呆規定】須穿著包覆式布鞋／球鞋（禁拖鞋涼鞋），不可於軟墊區奔跑推擠，並遵守現場人數與 12:00－13:10 清場規定。',
-        mapX: 75,
-        mapY: 82
+        id: 4,
+        code: "CHAPTER 04 · 東側半室內廠房",
+        title: "抱石攀岩場",
+        age: "建議 5 歲以上及成人",
+        desc: "低高度多路線色彩岩點牆面，訓練專注力與肌耐力。",
+        zone: "east",
+        rain: true,
+        shoe: true,
+        clear: true,
+        categories: ["rain", "shoe", "climb"],
+        safety: "須穿包覆球鞋，勿站立或逗留於軟墊上方他人攀爬路線下方，12:00－13:10 清場。"
       },
       {
-        id: 'z5',
-        chapter: 'CHAPTER 05',
-        name: '創意積木場與球類空間',
-        zoneArea: '東側半室內廠房',
-        categories: ['indoor'],
-        rainCover: true,
-        needsSneakers: false,
-        hasClearance: false,
-        ageRange: '全齡友善（2 歲以上皆宜）',
-        tagline: '大型軟質積木建構區搭配趣味籃球場與小小足球場，動靜皆宜。',
-        description: '提供幼兒與低年級孩童安全無銳角的大型創意積木，旁側配置迷你球框與小型足球圍欄，讓不同年齡層手足都能在遮棚下找到樂趣。',
-        safety: '積木請勿拋丟或堆疊過高以免傾倒；球類活動請留意周邊幼童動向。',
-        mapX: 63,
-        mapY: 40
+        id: 5,
+        code: "CHAPTER 05 · 東側半室內廠房",
+        title: "創意積木場與球類空間",
+        age: "全齡友善（2 歲以上皆宜）",
+        desc: "大型軟質積木建構區搭配趣味籃球場與小小足球場，動靜皆宜。",
+        zone: "east",
+        rain: true,
+        shoe: false,
+        clear: false,
+        categories: ["rain"],
+        safety: "請勿拋擲硬物或大型積木至他人身上，場地結束後請協助歸位整理。"
       },
       {
-        id: 'z6',
-        chapter: 'CHAPTER 06',
-        name: '熱帶森林遊戲場',
-        zoneArea: '西側戶外綠帶',
+        id: 6,
+        code: "CHAPTER 06 · 西側戶外綠帶",
+        title: "熱帶森林遊戲場",
+        age: "建議 2－12 歲親子共遊",
+        desc: "沙坑、雲朵彈跳床、創意鞦韆與水霧降溫噴泉廣場的自然感官綠帶。",
+        zone: "west",
+        rain: false,
+        shoe: false,
+        clear: false,
         categories: [],
-        rainCover: false,
-        needsSneakers: false,
-        hasClearance: false,
-        ageRange: '建議 2－12 歲親子共遊',
-        tagline: '沙坑、雲朵彈跳床、創意鞦韆與水霧降溫噴泉廣場的自然感官綠帶。',
-        description: '緊鄰西側輕軌入口的開闊綠意空間，結合細緻沙坑、多人雲朵彈跳床、共融鞦韆，以及定時噴灑清涼水霧的噴泉廣場。',
-        safety: '【防呆提醒】戶外無遮棚，豪雨或雷雨時沙坑與彈跳床將暫停開放；建議自備替換衣物、毛巾、飲水與防曬用品。',
-        mapX: 25,
-        mapY: 36
+        safety: "建議攜帶替換衣物與毛巾、飲用水與防曬用品；玩沙與水霧後可至洗腳池清洗。"
       },
       {
-        id: 'z7',
-        chapter: 'CHAPTER 07',
-        name: '輪動坡道場與滑步車練習場',
-        zoneArea: '西側戶外綠帶',
-        categories: ['wheels'],
-        rainCover: false,
-        needsSneakers: false,
-        hasClearance: true,
-        ageRange: '建議 3－12 歲滑步車／平衡車騎士',
-        tagline: '流線波浪起伏 Pump Track 坡道，訓練控車節奏與平衡感。',
-        description: '專為兒童滑步車、平衡車打造的波浪起伏環狀坡道與練習動線，與旁側滾球臺、森林拳擊等叢林運動設施共同構成活力戶外運動區。',
-        safety: '【強制防呆規定】進場騎乘須自備並正確配戴安全帽及基本護具；地面濕滑或雨天時暫停開放，請依單向動線騎乘避免對撞。',
-        mapX: 25,
-        mapY: 68
+        id: 7,
+        code: "CHAPTER 07 · 西側戶外綠帶",
+        title: "輪動坡道場與滑步車練習場",
+        age: "建議 3－12 歲滑步車／平衡車騎士",
+        desc: "流線波浪起伏 Pump Track 坡道，訓練控車節奏與平衡感。",
+        zone: "west",
+        rain: false,
+        shoe: false,
+        clear: true,
+        categories: ["wheel"],
+        safety: "欲體驗輪動坡道場須自備並正確配戴安全帽與護具，12:00－13:10 進行清場。"
       },
       {
-        id: 'z8',
-        chapter: 'CHAPTER 08',
-        name: '中央鐵道走道與人力巡道車',
-        zoneArea: '中央鐵道文化區',
-        categories: ['railway'],
-        rainCover: false,
-        needsSneakers: false,
-        hasClearance: false,
-        ageRange: '全齡友善（長輩與文青必訪）',
-        tagline: '保留台鐵機廠軌道紋理、人力巡道車、小火車與舊車廂休憩空間。',
-        description: '貫穿園區南北軸線的歷史記憶廊道，保留工業軌道紋理與口述歷史展板，並設有舊車廂休憩角落，是祖父母陪同歇腳與文青取景的最佳散步道。',
-        safety: '軌道鋪面有高低紋理，推行嬰兒車或幼童奔跑時請留意腳步；請愛護歷史車廂與展示設施。',
-        mapX: 49,
-        mapY: 52
+        id: 8,
+        code: "CHAPTER 08 · 中央鐵道文化區",
+        title: "中央鐵道走道與人力巡道車",
+        age: "全齡友善（長輩與文青必訪）",
+        desc: "保留台鐵機廠軌道紋理、人力巡道車、小火車與舊車廂休憩空間。",
+        zone: "center",
+        rain: false,
+        shoe: false,
+        clear: false,
+        categories: ["rail"],
+        safety: "請勿跨越或攀爬軌道設備，拍照與參觀時請留意周邊行人與通行安全。"
       }
     ];
 
-    // 2. 四份獨立法律與使用說明全文資料
+    const FACILITIES_28 = [
+      { num: 1, name: "滑步車練習場", area: "semi", zoneLabel: "西側戶外綠帶" },
+      { num: 2, name: "熱帶森林遊戲場", area: "semi", zoneLabel: "西側戶外綠帶" },
+      { num: 3, name: "輪動坡道場", area: "semi", zoneLabel: "西側戶外綠帶" },
+      { num: 4, name: "親水廣場", area: "semi", zoneLabel: "北側／西側半室外" },
+      { num: 5, name: "滾球台", area: "semi", zoneLabel: "中央／西側半室外" },
+      { num: 6, name: "森林拳擊", area: "semi", zoneLabel: "西側綠帶" },
+      { num: 7, name: "森林運動區", area: "semi", zoneLabel: "西側綠帶" },
+      { num: 8, name: "迷你槌球場", area: "semi", zoneLabel: "西側綠帶" },
+      { num: 9, name: "蝌蚪洗手洗腳池", area: "semi", zoneLabel: "戶外綠帶周邊" },
+      { num: 10, name: "多功能廣場", area: "semi", zoneLabel: "南側／西側半室外" },
+      { num: 11, name: "捷運黃線車廂展示台", area: "semi", zoneLabel: "西側／中央鐵道區" },
+      { num: 12, name: "人力巡道車展示台", area: "semi", zoneLabel: "中央鐵道走道" },
+      { num: 13, name: "火車車廂導覽兼賣店", area: "semi", zoneLabel: "中央鐵道走道" },
+      { num: 14, name: "服務台", area: "semi", zoneLabel: "中央／南側動線" },
+      { num: 15, name: "台鐵歷史記憶展示區", area: "semi", zoneLabel: "中央鐵道文化區" },
+      { num: 16, name: "北側公共廁所及機房", area: "indoor", zoneLabel: "北側／東側室內" },
+      { num: 17, name: "幼齡兒童遊戲廊道", area: "indoor", zoneLabel: "東側室內區" },
+      { num: 18, name: "天車主題遊戲區", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 19, name: "旋轉翹翹板", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 20, name: "小小足球場", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 21, name: "趣味籃球場", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 22, name: "抱石攀岩場", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 23, name: "跑酷練習區", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 24, name: "天車雲朵網遊藝裝置", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 25, name: "創意積木場", area: "indoor", zoneLabel: "東側半室內廠房" },
+      { num: 26, name: "家長休憩區", area: "indoor", zoneLabel: "東側／南側室內" },
+      { num: 27, name: "販賣區", area: "indoor", zoneLabel: "南側／東側室內" },
+      { num: 28, name: "南側公共廁所及機房", area: "indoor", zoneLabel: "南側室內" }
+    ];
+
+    const GATE_INFO = {
+      "北側大門": "位於北側武昌路方向鄰近區域，可銜接停車場與北側動線。",
+      "停車場": "位於園區北側周邊，假日車位有限，建議多利用大眾運輸或輕軌。",
+      "輕軌凱旋武昌站": "高雄輕軌 C35 凱旋武昌站，下車後步行約 1 分鐘即可抵達西側大門。",
+      "西一大門": "位於西側輕軌凱旋武昌站旁，步行約 1 分鐘可達，方便前往西側戶外綠帶與中央鐵道區。",
+      "西二大門": "位於西側輕軌凱旋武昌站旁，鄰近滑步車練習場與輪動坡道場。",
+      "東一大門": "位於東側武慶二路方向，靠近室內區與天車雲朵網、抱石攀岩場等設施。",
+      "東二大門": "位於東側武慶二路方向，鄰近幼齡兒童遊戲廊道與天車主題遊戲區。",
+      "南側大門": "位於南側二聖路方向，可往二聖路停車場與輕軌 C36 凱旋二聖站方向。",
+      "移車台": "保留原台鐵高雄機廠鐵道特色意象，位於園區南側／鐵道動線旁。",
+      "武慶二路方向": "園區地址位於高雄市鳳山區武慶二路 221 號，東側主要道路方向。"
+    };
+
     const LEGAL_DOCS = {
-      guide: {
-        title: '一、網站使用說明（User Guide）',
-        sections: [
-          { h: '第一條 適用範圍', p: '本說明適用於「高雄親子遊樂園區數位導覽平台」（社群連動帳號：@khfunpark.stu，以下簡稱「本網站」）。本網站支援手機觸控與電腦鍵盤操作。' },
-          { h: '第二條 展區探索與分類篩選', p: '1. 分類切換：滑動頁面時，頂部「吸頂分類標籤」將固定顯示。點擊標籤可篩選對應展區；無符合資料之條件將自動顯示為禁用或引導重設。\n2. 詳情檢視：點擊任一展區卡片可查看適合年齡、設施亮點、鞋襪裝備限制及清潔清場時段。' },
-          { h: '第三條 景點收藏功能', p: '1. 新增與移除：點擊卡片或詳情頁之「收藏」按鈕即可儲存（畫面底部將顯示輕提示）；於「我的收藏」執行清空全部時，系統將跳出確認對話框以防止誤刪。\n2. 資料儲存位置：未登入狀態下，收藏紀錄僅儲存於您個人裝置之瀏覽器（Local Storage），清除瀏覽器快取將一併移除該紀錄。' },
-          { h: '第四條 互動導覽地圖', p: '1. 點位查詢：點擊地圖上之設施標記，將彈出氣泡卡片顯示摘要與提醒；點擊氣泡外部或按鍵盤 Esc 鍵即可關閉。\n2. 交通資訊：可查看高雄輕軌（C35 凱旋武昌站、C36 凱旋二聖站）、公車及六大出入口相對方位。' },
-          { h: '第五條 AI 導覽問答', p: '1. 操作方式：可點擊預設情境問題晶片或自行輸入問題送出；為防止誤觸，空白內容無法送出，回答生成期間將暫時鎖定重複點擊。\n2. 資訊核對：涉及開放時間或安全規範之回覆，請點擊隨附之規則卡按鈕核對完整條文。' },
-          { h: '第六條 意見回饋與無障礙操作', p: '1. 回饋表單：點擊頁尾或導覽列之「意見回饋」，將跳轉至獨立表單頁。已登入狀態下系統將自動帶入使用者帳號，未登入者請自行填寫；送出後資料將傳送至專題接收信箱（4B5J2059@gmail.com）。\n2. 快捷與鍵盤操作：頁面底部設有「一鍵滾動回首屏」按鈕可返回頂部；電腦使用者可透過 Tab 鍵循序移動焦點、Enter 或 Space 鍵觸發功能、Esc 鍵關閉彈窗與下拉選單。' }
-        ]
+      usage: {
+        title: "一、網站使用說明",
+        body: "本數位導覽平台提供高雄親子遊樂園區分齡設施探索、互動地圖定位、行前裝備檢核與智慧問答指引，協助親子家庭於出發前掌握空間動線與安全提醒。"
       },
       terms: {
-        title: '二、網站使用規範與免責聲明（Terms of Use & Disclaimer）',
-        sections: [
-          { h: '第一條 非官方性質聲明', p: '1. 本網站為大學專題製作與個人作品集展示之非營利學術專案（社群連動帳號：@khfunpark.stu），並非高雄市政府、高雄市政府觀光局、交通部臺灣鐵路管理局或任何政府機關所設立或委託營運之官方網站。\n2. 本網站與上述政府機關或場域管理單位無任何僱傭、代理、合夥、背書或授權合作關係。' },
-          { h: '第二條 場域資訊與人身安全免責條款', p: '1. 本網站所載之園區地址（高雄市鳳山區武慶二路 221 號）、開放時間（09:00－19:00）、中午清場時段（12:00－13:10）、休園日規定（一般期間週二、週三休園；寒暑假週三休園）、設施人數梯次限制及鞋襪護具規範，均係彙整自公開資訊，僅供行前參考。\n2. 園區實際開放狀態、天候臨時閉園、設施維修停用及現場排隊規則，一律以高雄市政府最新公告及現場工作人員指示為準。使用者因信賴本網站資訊致生行程延誤、撲空或任何財產損失，本網站開發團隊概不負任何賠償或法律責任。\n3. 使用者及其同行孩童於園區內進行任何攀爬、跑酷、騎乘、戲水或遊憩活動時，應自行評估體能狀況並嚴格遵守現場安全規範及家長陪同義務。因未遵守安全規範、未穿著合格鞋具或未配戴護具所致之任何人身傷害或事故，均由行為人或法定代理人自行負責，與本網站無涉。' },
-          { h: '第三條 AI 導覽功能免責條款', p: '1. 本網站內建之「AI 導覽問答」係採用自動化語言模型與知識庫生成回覆，可能存在資訊延遲、理解偏差或內容誤差。\n2. AI 回覆內容僅作為輔助查詢參考，不構成任何形式之官方承諾、安全保證或法律意見。使用者不得以 AI 回覆內容作為向園區管理單位或本網站主張權利之依據。' },
-          { h: '第四條 使用者行為規範', p: '使用者承諾絕不利用本網站從事惡意攻擊、誹謗、廣告垃圾訊息、冒用他人帳號或使用爬蟲程式干擾伺服器與前端資料之行為；如有違反，本網站得立即封鎖存取並保留依法追究之權利。' },
-          { h: '第五條 第三方外部連結免責與準據法', p: '本網站提供導向 Instagram（@khfunpark.stu）及高雄旅遊網等第三方平台之超連結，外部網站之內容與隱私措施由各該營運商負責。本規範以中華民國法律為準據法，如有爭議以臺灣高雄地方法院為第一審管轄法院。' }
-        ]
+        title: "二、使用規範與免責",
+        body: "本網站為大學專題與作品展示專案，非高雄市政府或台鐵官方網站。園區開放時間、休園日（一般週二、週三休園；寒暑假週三休園）、中午清場（12:00－13:10）及安全規範請以高雄市政府最新公告及現場指示為準；AI 導覽回覆僅供參考。"
       },
       privacy: {
-        title: '三、隱私權政策與資料免責聲明（Privacy Policy）',
-        sections: [
-          { h: '第一條 資料蒐集項目與目的', p: '1. 瀏覽器本機儲存（Local Storage）：使用者操作「景點收藏」與篩選偏好時，資料僅儲存於個人裝置瀏覽器內，本網站後端不蒐集、不上傳，亦無法識別個人身分。\n2. AI 導覽問答輸入內容：僅用於即時演算並回傳導覽建議，不與個人真實身分綁定。\n3. 意見回饋表單資料：當使用者主動提交回饋表單時，本網站將蒐集您填寫或系統於已登入狀態下自動偵測帶入之「使用者帳號」、「問題類型」及「回饋內容」，並傳送至專題接收信箱（4B5J2059@gmail.com），僅限於回覆疑問、修正網站錯誤及專題學術優化。' },
-          { h: '第二條 禁止輸入敏感個資聲明', p: '使用者於「AI 導覽問答」及「意見回饋表單」填寫內容時，嚴禁輸入身分證字號、真實姓名、住家地址、電話號碼、金融帳戶、病歷或任何與園區導覽無關之機密與敏感個人資料。若自行輸入致生風險，由使用者自行承擔，本網站不負損害賠償責任。' },
-          { h: '第三條 第三方服務與傳輸安全免責', p: '本網站絕不會將您的資料出售、出租或交換予無關第三方。惟因不可抗力、電信網路中斷或第三方服務商異常等非可歸責於本網站團隊之事由致傳輸延遲或滅失者，本網站不負賠償責任。' },
-          { h: '第四條 資料保存期間與當事人權利', p: '傳送至 4B5J2059@gmail.com 之回饋信件僅保存至本專題發表及作品集評估完成為止，期滿後將予刪除。依《個人資料保護法》第三條，您得透過站內回饋表單註明原提交帳號請求查詢、更正或刪除。' }
-        ]
+        title: "三、隱私權政策",
+        body: "使用回饋表單或智慧問答時，請勿輸入身分證字號、電話、住址或其他敏感個人資料。收藏清單與行前檢核勾選狀態僅於瀏覽器端暫存作為導覽輔助。"
       },
       copyright: {
-        title: '四、版權宣告與智慧財產權聲明（Copyright Notice）',
-        sections: [
-          { h: '第一條 原創著作權歸屬', p: '本網站之整體視覺設計、策展版面架構（包含梯形排版設計與色票系統）、UI 元件規範、前端程式碼、網站架構書與專題企劃書文件，以及掛載 @khfunpark.stu 帳號之原創圖文與短影音企劃內容，其著作權及智慧財產權均歸屬本專題創作團隊／開發者所有，受中華民國《著作權法》保護。本網站僅供大學專題發表、個人作品集展示、實習申請評估及非營利資訊瀏覽使用。' },
-          { h: '第二條 禁止未經授權使用與侵權責任', p: '未經本專題創作團隊事前明確書面同意，任何個人、公司或組織嚴禁對本網站之版面設計、前端原始碼、文字內容或原創圖文進行重製、改作、公開傳輸、散布、鏡像站台架設、商業營利使用或冒名為自身作品發表。違反者將依法訴追民事損害賠償及刑事《著作權法》責任。' },
-          { h: '第三條 第三方資料、場域名稱與開源授權聲明', p: '1. 公共資訊與機關名稱：本網站提及之「高雄親子遊樂園區」、「台鐵高雄機廠」及相關歷史沿革、交通與設施公開數據，係參考自高雄市政府及高雄旅遊網（https://khh.travel/zh-tw/attractions/detail/1338/）之公開政府資訊整理轉譯，相關官方名稱與原始公開資料權利仍歸屬原權利機關所有。\n2. 第三方字體與開發套件：本網站採用之網頁字體與前端框架均依循各該合法開源授權協議使用。' },
-          { h: '第四條 權利疑義通知與下架機制', p: '若任何權利人認為本網站引用之公開資訊或外部連結有侵害著作權或需修正標示之處，請透過站內「意見回饋表單」或來信 4B5J2059@gmail.com 提出具體說明，我們將立即核實並進行下架或修正處理。' }
-        ]
+        title: "四、版權宣告",
+        body: "© 2026 高雄親子遊樂園區數位導覽平台（IG: @khfunpark.stu）。未經授權嚴禁重製、改作或用於商業用途。"
       }
     };
 
-    // 3. 應用程式狀態 (Application State)
-    let state = {
-      currentFilter: 'all',
-      searchQuery: '',
-      savedIds: JSON.parse(localStorage.getItem('khfunpark_saved') || '[]'),
-      isLoggedIn: false,
-      mockUserAccount: '@khfunpark_explorer',
-      activeMapZoneId: null,
-      lastFocusedElement: null,
-      toastTimer: null,
-      isAiLoading: false
-    };
+    let activeTab = "explore";
+    let activeFilter = "all";
+    let searchKeyword = "";
+    let favoriteIds = [];
+    let isLoggedIn = false;
 
-    // 4. 初始化執行
-    document.addEventListener('DOMContentLoaded', () => {
-      renderZones();
-      renderMapPins();
-      renderSavedList();
-      updateSavedCountBadge();
-      initScrollObservers();
-      initGlobalKeyboardHandlers();
-    });
+    const headerNav = document.getElementById("headerNav");
+    const headerNavSlider = document.getElementById("headerNavSlider");
+    const bottomNavInner = document.getElementById("bottomNavInner");
+    const bottomNavSlider = document.getElementById("bottomNavSlider");
 
-    // 5. 捲動監聽：封面收進導航欄（置中） + 視差投圖 + 滾動漸顯
-    function initScrollObservers() {
-      const centerTitle = document.getElementById('nav-center-title');
-      const heroSection = document.getElementById('hero-section');
-      const parallaxBox = document.getElementById('hero-parallax-box');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function updateSlidingIndicators() {
+      const fbBtn = document.getElementById("headerFeedbackTabBtn");
+      if (activeTab === "feedback" && fbBtn) {
+        headerNavSlider.style.opacity = "1";
+        headerNavSlider.style.width = `${fbBtn.offsetWidth}px`;
+        headerNavSlider.style.transform = `translateX(${fbBtn.offsetLeft - 4}px)`;
+      } else {
+        headerNavSlider.style.opacity = "0";
+      }
 
-      window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        const heroBottom = heroSection ? heroSection.offsetHeight - 120 : 320;
-
-        // 封面收進導航欄（置中）
-        if (scrollY > heroBottom) {
-          centerTitle.classList.remove('opacity-0', 'translate-y-2');
-          centerTitle.classList.add('opacity-100', 'translate-y-0');
-          centerTitle.setAttribute('aria-hidden', 'false');
-        } else {
-          centerTitle.classList.add('opacity-0', 'translate-y-2');
-          centerTitle.classList.remove('opacity-100', 'translate-y-0');
-          centerTitle.setAttribute('aria-hidden', 'true');
-        }
-
-        // 視差投圖 (非動態減敏時執行微幅視差)
-        if (!prefersReduced && parallaxBox && scrollY < 700) {
-          parallaxBox.style.transform = `translateY(${scrollY * 0.06}px)`;
-        }
-      }, { passive: true });
-
-      // 滾動漸顯 IntersectionObserver
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+      const bottomBtns = Array.from(bottomNavInner.querySelectorAll(".bottom-nav-btn"));
+      const matchedBottom = bottomBtns.find((b) => b.dataset.tab === activeTab);
+      if (matchedBottom) {
+        bottomNavSlider.style.opacity = "1";
+        bottomNavSlider.style.width = `${matchedBottom.offsetWidth}px`;
+        bottomNavSlider.style.transform = `translateX(${matchedBottom.offsetLeft - 3}px)`;
+      } else {
+        bottomNavSlider.style.opacity = "0";
+      }
     }
 
-    // 6. 渲染 8 大策展單元卡片（含遮雨、球鞋、清場圖示標記與翻展冊互動）
-    function renderZones() {
-      const grid = document.getElementById('zones-grid');
-      const emptyState = document.getElementById('zones-empty-state');
-      const statusText = document.getElementById('filter-status-text');
-
-      const filtered = ZONES_DATA.filter(zone => {
-        const matchCat = state.currentFilter === 'all' || zone.categories.includes(state.currentFilter);
-        const q = state.searchQuery.trim().toLowerCase();
-        const matchQuery = !q ||
-          zone.name.toLowerCase().includes(q) ||
-          zone.tagline.toLowerCase().includes(q) ||
-          zone.zoneArea.toLowerCase().includes(q) ||
-          zone.safety.toLowerCase().includes(q);
-        return matchCat && matchQuery;
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".page-view").forEach((view) => {
+        view.classList.toggle("is-active", view.id === `view-${tabName}`);
       });
+      if (tabName === "favorites") {
+        renderFavoritesView();
+      }
+      updateSlidingIndicators();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderChapters() {
+      const grid = document.getElementById("chaptersGrid");
+      const filtered = CHAPTERS_DATA.filter((ch) => {
+        const matchCat = activeFilter === "all" || ch.categories.includes(activeFilter);
+        const kw = searchKeyword.trim().toLowerCase();
+        const matchKw =
+          !kw ||
+          ch.title.toLowerCase().includes(kw) ||
+          ch.desc.toLowerCase().includes(kw) ||
+          ch.age.toLowerCase().includes(kw) ||
+          ch.code.toLowerCase().includes(kw);
+        return matchCat && matchKw;
+      });
+
+      document.getElementById("chapterStatusText").textContent =
+        `目前顯示 ${filtered.length} 個單元（含遮雨、球鞋與清場標記）`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        statusText.textContent = '目前篩選條件無符合展區（0 筆）';
+        grid.innerHTML = `<div class="bubble-card" style="grid-column:1/-1;">查無符合條件的展區設施，請嘗試清除搜尋關鍵字或切換篩選條件。</div>`;
         return;
       }
 
-      emptyState.classList.add('hidden');
-      statusText.textContent = `目前顯示 ${filtered.length} 個單元（含遮雨、球鞋與清場標記）`;
+      grid.innerHTML = filtered
+        .map((ch) => {
+          const isFav = favoriteIds.includes(ch.id);
+          const badges = [
+            ch.rain
+              ? `<span class="mini-tag rain"><i class="ri-umbrella-line"></i>半室內可遮雨</span>`
+              : `<span class="mini-tag outdoor"><i class="ri-sun-line"></i>戶外綠帶區</span>`,
+            ch.shoe
+              ? `<span class="mini-tag shoe"><i class="ri-footprint-line"></i>須穿包覆球鞋</span>`
+              : "",
+            ch.clear
+              ? `<span class="mini-tag clear"><i class="ri-time-line"></i>12:00-13:10 清場</span>`
+              : ""
+          ]
+            .filter(Boolean)
+            .join("");
 
-      grid.innerHTML = filtered.map(zone => {
-        const isSaved = state.savedIds.includes(zone.id);
-        return `
-          <article class="squircle-card bg-purecard border border-ink/10 p-5 sm:p-6 flex flex-col justify-between interactive-card reveal-item revealed">
-            <div>
-              <!-- 頂部篇章編號與收藏鈕 -->
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-extrabold tracking-widest text-harborlight">${zone.chapter} · ${zone.zoneArea}</span>
-                <div class="tooltip-wrapper">
-                  <button type="button" onclick="toggleSaveZone('${zone.id}')" aria-pressed="${isSaved}" aria-label="${isSaved ? '取消收藏' + zone.name : '收藏' + zone.name}" class="w-11 h-11 rounded-2xl flex items-center justify-center border transition-colors interactive-btn ${isSaved ? 'bg-berry text-white border-berry' : 'bg-softcard text-ink border-ink/10 hover:bg-berry/10 hover:text-berry'}">
-                    <svg class="w-5 h-5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
+          return `
+            <article class="chapter-card">
+              <div>
+                <div class="chapter-top">
+                  <span class="chapter-code">${ch.code}</span>
+                  <button type="button" class="fav-toggle-btn ${isFav ? "is-fav" : ""}" data-fav-id="${ch.id}">
+                    <i class="${isFav ? "ri-heart-3-fill" : "ri-heart-3-line"}"></i>
+                    <span>${isFav ? "已加入收藏" : "加入我的收藏"}</span>
                   </button>
-                  <span class="tooltip-box" role="tooltip">${isSaved ? '已加入收藏清單' : '加入我的收藏'}</span>
                 </div>
+                <h3 class="chapter-title">${ch.title}</h3>
+                <div class="chapter-age"><i class="ri-group-line"></i> ${ch.age}</div>
+                <p class="chapter-desc">${ch.desc}</p>
+                <div class="badge-strip">${badges}</div>
               </div>
-
-              <!-- 標題與一句話亮點 -->
-              <h3 class="text-xl font-extrabold text-ink leading-snug">${zone.name}</h3>
-              <p class="text-xs font-bold text-harbor mt-1">${zone.ageRange}</p>
-              <p class="text-sm text-muted mt-2.5 leading-relaxed">${zone.tagline}</p>
-
-              <!-- 青壯年爸媽一眼看懂防呆圖示標記（同色系明度 + 雙重視覺提示） -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                ${zone.rainCover
-                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-harbor/10 text-harbor text-xs font-bold">☂ 半室內可遮雨</span>`
-                  : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-harborlight/15 text-harborlight text-xs font-bold">☀ 戶外綠帶區</span>`
-                }
-                ${zone.needsSneakers
-                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-berry/12 text-berry text-xs font-bold"><i class="ri-footprint-fill"></i> 須穿包覆球鞋</span>`
-                  : ''
-                }
-                ${zone.hasClearance
-                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-terracotta/15 text-terracotta text-xs font-bold"><i class="ri-time-line"></i> 12:00-13:10 清場</span>`
-                  : ''
-                }
-              </div>
-            </div>
-
-            <!-- 底部操作按鈕 -->
-            <div class="mt-5 pt-4 border-t border-ink/8 flex items-center gap-2">
-              <button type="button" onclick="openZoneDetailModal('${zone.id}')" class="squircle-btn flex-1 py-2.5 px-4 bg-harbor hover:bg-harbor/90 text-white text-xs sm:text-sm font-bold interactive-btn">
-                檢視詳情與安全規範
-              </button>
-              <div class="tooltip-wrapper">
-                <button type="button" onclick="locateZoneOnMap('${zone.id}')" aria-label="在導覽地圖中定位${zone.name}" class="squircle-btn w-11 h-11 bg-softcard hover:bg-harborlight hover:text-white text-ink flex items-center justify-center interactive-btn">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+              <div class="chapter-actions">
+                <button type="button" class="pill-btn sky detail-btn" data-detail-id="${ch.id}">
+                  <i class="ri-information-line"></i><span>檢視詳情與安全規範</span>
                 </button>
-                <span class="tooltip-box" role="tooltip">在地圖上查看位置</span>
+                <button type="button" class="pill-btn mint locate-chapter-btn" data-locate-id="${ch.id}">
+                  <i class="ri-map-pin-2-line"></i><span>在地圖上查看位置</span>
+                </button>
               </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".fav-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => toggleFavorite(Number(btn.dataset.favId)));
+      });
+
+      grid.querySelectorAll(".detail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openChapterModal(Number(btn.dataset.detailId)));
+      });
+
+      grid.querySelectorAll(".locate-chapter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.locateId);
+          switchTab("map");
+          focusChapterOnMap(id);
+        });
+      });
     }
 
-    // 7. 吸頂分類標籤與搜尋處理
-    function setFilter(filterKey) {
-      state.currentFilter = filterKey;
-      document.querySelectorAll('.filter-tab').forEach(btn => {
-        const active = btn.dataset.filter === filterKey;
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-        if (active) {
-          btn.className = 'filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap bg-harbor text-white shadow-xs interactive-btn';
+    function toggleFavorite(id) {
+      if (favoriteIds.includes(id)) {
+        favoriteIds = favoriteIds.filter((x) => x !== id);
+      } else {
+        favoriteIds.push(id);
+      }
+      document.getElementById("favCountBadge").textContent = String(favoriteIds.length);
+      renderChapters();
+      if (activeTab === "favorites") {
+        renderFavoritesView();
+      }
+    }
+
+    function renderFavoritesView() {
+      const container = document.getElementById("favoritesContainer");
+      const savedItems = CHAPTERS_DATA.filter((c) => favoriteIds.includes(c.id));
+
+      if (savedItems.length === 0) {
+        container.innerHTML = `
+          <div class="bubble-card" style="background:var(--bg-cream);">
+            <p style="margin:0 0 12px;font-weight:700;">目前尚未收藏任何展區設施</p>
+            <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-muted);">
+              點擊策展卡片右上角的「加入我的收藏」按鈕，即可把想玩的設施與防呆提醒存進這裡。
+            </p>
+            <button type="button" class="pill-btn sky" id="goPickChaptersBtn">
+              <i class="ri-compass-3-line"></i><span>前往挑選展區設施</span>
+            </button>
+          </div>
+        `;
+        document.getElementById("goPickChaptersBtn")?.addEventListener("click", () => switchTab("explore"));
+        return;
+      }
+
+      container.innerHTML = `<div class="chapters-grid">${savedItems
+        .map(
+          (item) => `
+          <div class="chapter-card">
+            <div>
+              <span class="chapter-code">${item.code}</span>
+              <h3 class="chapter-title">${item.title}</h3>
+              <div class="chapter-age">${item.age}</div>
+              <p class="chapter-desc">${item.desc}</p>
+              <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-muted);"><strong>提醒：</strong>${item.safety}</p>
+            </div>
+            <div class="chapter-actions">
+              <button type="button" class="pill-btn mint" onclick="switchTab('map'); focusChapterOnMap(${item.id});">
+                <i class="ri-map-pin-2-line"></i><span>在地圖上查看位置</span>
+              </button>
+              <button type="button" class="pill-btn rose" onclick="toggleFavorite(${item.id});">
+                <i class="ri-close-line"></i><span>移除收藏</span>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("")}</div>`;
+    }
+
+    function openChapterModal(id) {
+      const ch = CHAPTERS_DATA.find((item) => item.id === id);
+      if (!ch) return;
+      document.getElementById("modalEyebrow").textContent = ch.code;
+      document.getElementById("modalTitle").textContent = ch.title;
+      document.getElementById("modalContent").innerHTML = `
+        <p><strong>適齡建議：</strong>${ch.age}</p>
+        <p><strong>單元特色：</strong>${ch.desc}</p>
+        <p><strong>遮雨／清場狀態：</strong>${ch.rain ? "半室內可遮雨" : "戶外綠帶區"} ${ch.shoe ? "· 須穿包覆球鞋" : ""} ${ch.clear ? "· 12:00-13:10 清場" : ""}</p>
+        <div class="bubble-card" style="background:var(--peach-soft);margin-top:10px;">
+          <strong>安全與遊玩規範：</strong><br />${ch.safety}
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("is-open");
+    }
+
+    function initMapAndFacilities() {
+      const westNodes = document.getElementById("westNodes");
+      const centerNodes = document.getElementById("centerNodes");
+      const eastNodes = document.getElementById("eastNodes");
+      const semiList = document.getElementById("semiOutdoorList");
+      const indoorList = document.getElementById("indoorList");
+      const locateChips = document.getElementById("chapterLocateChips");
+
+      const westNums = [1, 2, 3, 6, 7, 8, 9];
+      const centerNums = [11, 12, 13, 14, 15, 4, 5, 10];
+      const eastNums = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
+
+      function makeNumBtn(num) {
+        const fac = FACILITIES_28.find((f) => f.num === num);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "map-node-btn";
+        btn.textContent = String(num);
+        btn.title = `${num}. ${fac.name}`;
+        btn.addEventListener("click", () => {
+          showBubble(
+            `${num}. ${fac.name}（${fac.area === "semi" ? "半室外區" : "室內區"}）`,
+            `所屬方位參考：${fac.zoneLabel}。園區開放時間每日 09:00－19:00（一般週二、週三休園；寒暑假週三休園；12:00－13:10 部分管制設施清場）。`
+          );
+        });
+        return btn;
+      }
+
+      westNums.forEach((n) => westNodes.appendChild(makeNumBtn(n)));
+      centerNums.forEach((n) => centerNodes.appendChild(makeNumBtn(n)));
+      eastNums.forEach((n) => eastNodes.appendChild(makeNumBtn(n)));
+
+      FACILITIES_28.forEach((fac) => {
+        const li = document.createElement("li");
+        li.className = "facility-num-item";
+        li.innerHTML = `<span class="num-circle">${fac.num}</span><span>${fac.name}</span>`;
+        li.addEventListener("click", () => {
+          showBubble(
+            `${fac.num}. ${fac.name}（${fac.area === "semi" ? "半室外區" : "室內區"}）`,
+            `方位資訊：${fac.zoneLabel}。點擊地圖點位或設施項目可快速檢視摘要。`
+          );
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        if (fac.area === "semi") {
+          semiList.appendChild(li);
         } else {
-          btn.className = 'filter-tab squircle-btn px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap bg-purecard text-ink border border-ink/10 hover:bg-softcard interactive-btn';
+          indoorList.appendChild(li);
         }
       });
-      renderZones();
+
+      document.querySelectorAll(".gate-pin").forEach((pin) => {
+        pin.addEventListener("click", () => {
+          const gateName = pin.dataset.gate;
+          document.querySelectorAll(".gate-pin").forEach((p) => p.classList.remove("is-selected"));
+          pin.classList.add("is-selected");
+          showBubble(gateName, GATE_INFO[gateName] || "園區出入口與動線標記。");
+        });
+      });
+
+      locateChips.innerHTML = CHAPTERS_DATA.map((ch) => {
+        const tagText = ch.rain ? "遮雨" : "戶外";
+        return `<button type="button" class="pill-btn ${ch.rain ? "sky" : "mint"}" data-chip-id="${ch.id}">
+          <span>${ch.id}. ${ch.title} · ${tagText}</span>
+        </button>`;
+      }).join("");
+
+      locateChips.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => focusChapterOnMap(Number(btn.dataset.chipId)));
+      });
     }
 
-    function handleSearchInput(val) {
-      state.searchQuery = val;
-      renderZones();
-    }
-
-    function resetFilters() {
-      state.searchQuery = '';
-      document.getElementById('zone-search-input').value = '';
-      setFilter('all');
-      showToast('已重設所有篩選與搜尋條件');
-    }
-
-    // 8. 收藏清單功能（Local Storage + Toast 輕提示 + 確認對話框防呆）
-    function toggleSaveZone(zoneId) {
-      const zone = ZONES_DATA.find(z => z.id === zoneId);
-      if (!zone) return;
-
-      const idx = state.savedIds.indexOf(zoneId);
-      if (idx > -1) {
-        state.savedIds.splice(idx, 1);
-        showToast(`已從收藏移除「${zone.name}」`);
-      } else {
-        state.savedIds.push(zoneId);
-        showToast(`已收藏「${zone.name}」至個人行程庫`);
-      }
-
-      localStorage.setItem('khfunpark_saved', JSON.stringify(state.savedIds));
-      updateSavedCountBadge();
-      renderZones();
-      renderSavedList();
-
-      // 若詳情彈窗開啟中，同步更新收藏按鈕文字
-      const modalSaveBtn = document.getElementById('modal-zone-save-btn');
-      if (modalSaveBtn && modalSaveBtn.dataset.zoneId === zoneId) {
-        const nowSaved = state.savedIds.includes(zoneId);
-        modalSaveBtn.textContent = nowSaved ? '✓ 已收藏（點擊取消）' : '加入我的收藏';
-      }
-    }
-
-    function updateSavedCountBadge() {
-      document.getElementById('nav-saved-count').textContent = state.savedIds.length;
-      const clearBtn = document.getElementById('clear-saved-btn');
-      if (clearBtn) {
-        clearBtn.disabled = state.savedIds.length === 0;
-      }
-    }
-
-    function renderSavedList() {
-      const container = document.getElementById('saved-list-container');
-      if (state.savedIds.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full squircle-card bg-softcard/70 p-8 text-center border border-dashed border-ink/15">
-            <p class="text-base font-bold text-ink">目前尚未收藏任何展區設施</p>
-            <p class="text-xs sm:text-sm text-muted mt-1">點擊上方策展卡片右上角的愛心圖示，即可把想玩的設施與防呆提醒存進這裡。</p>
-            <a href="#zones-section" class="squircle-btn inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 bg-harbor text-white text-xs sm:text-sm font-bold interactive-btn">
-              前往挑選展區設施
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      const savedZones = ZONES_DATA.filter(z => state.savedIds.includes(z.id));
-      container.innerHTML = savedZones.map(zone => `
-        <div class="squircle-card bg-purecard p-4 border border-ink/10 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-harbor">${zone.chapter} · ${zone.zoneArea}</span>
-              <button type="button" onclick="toggleSaveZone('${zone.id}')" aria-label="移除收藏${zone.name}" class="px-2.5 py-1 rounded-lg bg-softcard hover:bg-berry hover:text-white text-xs font-bold text-muted">
-                移除
-              </button>
-            </div>
-            <h3 class="text-base font-extrabold text-ink mt-1">${zone.name}</h3>
-            <p class="text-xs text-muted mt-1 line-clamp-2">${zone.safety}</p>
-          </div>
-          <button type="button" onclick="locateZoneOnMap('${zone.id}')" class="squircle-btn w-full py-2 bg-softcard hover:bg-harbor hover:text-white text-harbor text-xs font-bold interactive-btn">
-            在導覽地圖中定位
-          </button>
-        </div>
-      `).join('');
-    }
-
-    // 清空全部收藏（觸發帶回彈效果的確認對話框，預設焦點在取消鍵）
-    function requestClearAllSaved() {
-      if (state.savedIds.length === 0) return;
-      openConfirmModal(
-        '確定要清空全部收藏嗎？',
-        `目前共收藏了 ${state.savedIds.length} 個園區設施，清空後將無法復原。`,
-        () => {
-          state.savedIds = [];
-          localStorage.setItem('khfunpark_saved', JSON.stringify([]));
-          updateSavedCountBadge();
-          renderZones();
-          renderSavedList();
-          showToast('已清空全部收藏清單');
-        }
+    function focusChapterOnMap(chapterId) {
+      const ch = CHAPTERS_DATA.find((c) => c.id === chapterId);
+      if (!ch) return;
+      const zoneName =
+        ch.zone === "east" ? "東側半室內鋼構廠房（可遮雨）" : ch.zone === "west" ? "西側戶外綠帶" : "中央鐵道走道";
+      showBubble(
+        `${ch.id}. ${ch.title}（${ch.rain ? "半室內可遮雨" : "戶外綠帶區"}）`,
+        `位於「${zoneName}」｜${ch.age}｜${ch.desc} ${ch.clear ? "（12:00-13:10 清場）" : ""}`
       );
     }
 
-    // 9. 互動導覽地圖與氣泡卡片 (Popover)
-    function renderMapPins() {
-      const pinsLayer = document.getElementById('map-pins-layer');
-      const quickList = document.getElementById('map-quick-list');
-
-      pinsLayer.innerHTML = ZONES_DATA.map((zone, idx) => `
-        <button type="button"
-          onclick="openMapPopover('${zone.id}')"
-          style="left: ${zone.mapX}%; top: ${zone.mapY}%; transform: translate(-50%, -50%);"
-          aria-label="地圖點位 ${idx + 1}：${zone.name}（${zone.zoneArea}）"
-          class="absolute w-11 h-11 rounded-full flex items-center justify-center group focus-visible:z-30">
-          <span class="w-8 h-8 rounded-full ${zone.rainCover ? 'bg-harbor' : 'bg-berry'} text-white text-xs font-extrabold flex items-center justify-center shadow-md ring-4 ring-white group-hover:scale-110 transition-transform">
-            ${idx + 1}
-          </span>
-        </button>
-      `).join('');
-
-      quickList.innerHTML = ZONES_DATA.map((zone, idx) => `
-        <button type="button" onclick="openMapPopover('${zone.id}')" class="squircle-btn px-3 py-2 bg-softcard hover:bg-harbor hover:text-white text-ink text-xs font-bold flex items-center justify-between gap-2 text-left interactive-btn">
-          <span class="truncate"><strong class="mr-1.5">${idx + 1}.</strong>${zone.name}</span>
-          <span class="text-[11px] opacity-80 shrink-0">${zone.rainCover ? '☂ 遮雨' : '☀ 戶外'}</span>
-        </button>
-      `).join('');
+    function showBubble(title, body) {
+      document.getElementById("bubbleTitle").textContent = title;
+      document.getElementById("bubbleBody").textContent = body;
+      document.getElementById("mapBubbleCard").style.display = "block";
     }
 
-    function openMapPopover(zoneId) {
-      const zone = ZONES_DATA.find(z => z.id === zoneId);
-      if (!zone) return;
+    function replyAiQuestion(q) {
+      const chatBox = document.getElementById("aiChatBox");
+      const userDiv = document.createElement("div");
+      userDiv.className = "chat-msg user";
+      userDiv.textContent = q;
+      chatBox.appendChild(userDiv);
 
-      state.activeMapZoneId = zoneId;
-      const popover = document.getElementById('map-popover');
-      document.getElementById('popover-badge').textContent = `${zone.chapter} · ${zone.zoneArea}`;
-      document.getElementById('popover-title').textContent = zone.name;
-      document.getElementById('popover-desc').textContent = zone.tagline;
-      document.getElementById('popover-rule').textContent = zone.safety;
+      let answer =
+        "本園區每日開放 09:00－19:00（約 18:50 截止排隊），一般週二、週三休園，寒暑假週三休園；12:00－13:10 部分管制設施進行中午清場。遇雨天建議往東側半室內廠房體驗天車雲朵網、抱石攀岩場與創意積木場；跑酷練習場與抱石攀岩場須穿包覆式球鞋。";
 
-      // 定位氣泡位置（防超出邊界）
-      const leftPos = Math.min(Math.max(zone.mapX, 24), 66);
-      const topPos = Math.min(Math.max(zone.mapY + 6, 15), 58);
-      popover.style.left = `${leftPos}%`;
-      popover.style.top = `${topPos}%`;
-      popover.style.transform = 'translateX(-50%)';
-      popover.classList.remove('hidden');
-
-      document.getElementById('popover-detail-btn').onclick = () => {
-        closeMapPopover();
-        openZoneDetailModal(zone.id);
-      };
-      const saveBtn = document.getElementById('popover-save-btn');
-      saveBtn.textContent = state.savedIds.includes(zone.id) ? '✓ 已收藏' : '收藏';
-      saveBtn.onclick = () => {
-        toggleSaveZone(zone.id);
-        saveBtn.textContent = state.savedIds.includes(zone.id) ? '✓ 已收藏' : '收藏';
-      };
-    }
-
-    function closeMapPopover() {
-      document.getElementById('map-popover').classList.add('hidden');
-      state.activeMapZoneId = null;
-    }
-
-    function locateZoneOnMap(zoneId) {
-      switchView('guide');
-      const mapEl = document.getElementById('map-section');
-      mapEl.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        openMapPopover(zoneId);
-      }, 380);
-    }
-
-    // 點擊氣泡卡片外部自動收合
-    document.addEventListener('click', (e) => {
-      const popover = document.getElementById('map-popover');
-      const pinsLayer = document.getElementById('map-pins-layer');
-      const quickList = document.getElementById('map-quick-list');
-      if (!popover.classList.contains('hidden')) {
-        if (!popover.contains(e.target) && !pinsLayer.contains(e.target) && !quickList.contains(e.target)) {
-          closeMapPopover();
-        }
+      if (q.includes("下雨") || q.includes("雨天")) {
+        answer =
+          "下雨天可前往「東側半室內廠房」區域，包含天車雲朵網遊藝裝置、天車主題遊戲區、跑酷練習場、抱石攀岩場以及創意積木場與球類空間（皆具遮棚或室內空間）。";
+      } else if (q.includes("清場") || q.includes("休園")) {
+        answer =
+          "中午 12:00－13:10 為清場整理時段，部分管制設施暫停開放（下午約 18:50 截止排隊）。休園日自 2026/9/28 起調整為：一般期間週二、週三休園；寒暑假期間週三休園（實際以官方最新公告為準）。";
+      } else if (q.includes("輕軌") || q.includes("交通") || q.includes("走")) {
+        answer =
+          "搭乘高雄輕軌至「C35 凱旋武昌站」下車，步行約 1 分鐘即可抵達西側大門（西一大門／西二大門）；亦可搭至「C36 凱旋二聖站」，或於捷運紅線凱旋站轉輕軌、橘線文化中心站轉乘公車。";
+      } else if (q.includes("球鞋") || q.includes("鞋")) {
+        answer =
+          "「跑酷練習場」與「抱石攀岩場」須穿包覆式球鞋／布鞋，嚴禁拖鞋與涼鞋；若體驗「輪動坡道場」，則須自備並正確配戴安全帽與護具。";
       }
 
-      // 下拉選單外部點擊收合
-      const dropdownContainer = document.getElementById('nav-dropdown-container');
-      if (dropdownContainer && !dropdownContainer.contains(e.target)) {
-        closeDropdownMenu();
+      const botDiv = document.createElement("div");
+      botDiv.className = "chat-msg bot";
+      botDiv.innerHTML = `<strong>AI 導覽助手：</strong><br />${answer}`;
+      chatBox.appendChild(botDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-switch-tab]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab(el.dataset.switchTab);
+      });
+    });
+
+    document.getElementById("scrollToChaptersBtn").addEventListener("click", () => {
+      document.getElementById("chaptersSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderChapters();
+      });
+    });
+
+    document.getElementById("chapterSearchInput").addEventListener("input", (e) => {
+      searchKeyword = e.target.value;
+      renderChapters();
+    });
+
+    document.getElementById("closeBubbleBtn").addEventListener("click", () => {
+      document.getElementById("mapBubbleCard").style.display = "none";
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("is-open");
+    });
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") {
+        e.currentTarget.classList.remove("is-open");
       }
     });
 
-    // 10. 展區詳情 Modal
-    function openZoneDetailModal(zoneId) {
-      const zone = ZONES_DATA.find(z => z.id === zoneId);
-      if (!zone) return;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("mapBubbleCard").style.display = "none";
+        document.getElementById("detailModal").classList.remove("is-open");
+      }
+    });
 
-      state.lastFocusedElement = document.activeElement;
-      document.getElementById('modal-zone-chapter').textContent = `${zone.chapter} · ${zone.zoneArea}`;
-      document.getElementById('modal-zone-title').textContent = zone.name;
-      document.getElementById('modal-zone-desc').textContent = zone.description;
-      document.getElementById('modal-zone-safety').textContent = zone.safety;
+    document.querySelectorAll(".quick-q").forEach((btn) => {
+      btn.addEventListener("click", () => replyAiQuestion(btn.dataset.q));
+    });
 
-      document.getElementById('modal-zone-tags').innerHTML = `
-        <span class="px-3 py-1 rounded-full bg-harbor text-white text-xs font-bold">${zone.ageRange}</span>
-        <span class="px-3 py-1 rounded-full bg-softcard text-ink text-xs font-bold">${zone.rainCover ? '☂ 半室內可遮雨' : '☀ 戶外綠帶區'}</span>
-        ${zone.needsSneakers ? '<span class="px-3 py-1 rounded-full bg-berry/15 text-berry text-xs font-bold">👟 須穿包覆式球鞋</span>' : ''}
-      `;
-
-      const saveBtn = document.getElementById('modal-zone-save-btn');
-      saveBtn.dataset.zoneId = zone.id;
-      saveBtn.textContent = state.savedIds.includes(zone.id) ? '✓ 已收藏（點擊取消）' : '加入我的收藏';
-      saveBtn.onclick = () => toggleSaveZone(zone.id);
-
-      document.getElementById('modal-zone-ai-btn').onclick = () => {
-        closeModal('zone-detail-modal');
-        document.getElementById('ai-section').scrollIntoView({ behavior: 'smooth' });
-        askPresetQuestion(`請問「${zone.name}」有什麼注意事項與適合年齡？`);
-      };
-
-      const modal = document.getElementById('zone-detail-modal');
-      modal.classList.remove('hidden');
-      modal.querySelector('button').focus();
-    }
-
-    // 11. AI 導覽智慧問答（含掃光骨架屏、防連點鎖定、研究書知識庫檢索）
-    function askPresetQuestion(q) {
-      const input = document.getElementById('ai-input');
-      input.value = q;
-      submitAiQuery(q);
-    }
-
-    function handleAiSubmit(e) {
+    document.getElementById("aiChatForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const input = document.getElementById('ai-input');
-      const query = input.value.trim();
-      if (!query) {
-        showToast('請先輸入想詢問的園區問題（不可送出空白內容）');
-        input.focus();
-        return;
-      }
-      submitAiQuery(query);
-    }
+      const input = document.getElementById("aiChatInput");
+      const val = input.value.trim();
+      if (!val) return;
+      replyAiQuestion(val);
+      input.value = "";
+    });
 
-    function submitAiQuery(query) {
-      if (state.isAiLoading) return; // 防連點鎖定
-      state.isAiLoading = true;
+    document.querySelectorAll(".gear-check").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const total = document.querySelectorAll(".gear-check").length;
+        const checked = document.querySelectorAll(".gear-check:checked").length;
+        document.getElementById("gearProgressBadge").innerHTML =
+          `<i class="ri-shield-star-line"></i><span>已完成 ${checked} / ${total} 項行前防呆準備</span>`;
+      });
+    });
 
-      const input = document.getElementById('ai-input');
-      const submitBtn = document.getElementById('ai-submit-btn');
-      const chatBox = document.getElementById('ai-chat-box');
-      const skeleton = document.getElementById('ai-skeleton');
+    document.getElementById("copyAddressBtn").addEventListener("click", () => {
+      const addr = document.getElementById("parkAddressText").textContent;
+      navigator.clipboard?.writeText(addr);
+      alert(`已複製地址：${addr}`);
+    });
 
-      input.value = '';
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>查詢中...</span>';
+    function syncAuthUI() {
+      const loginBtnLabel = document.getElementById("loginBtnLabel");
+      const fbHint = document.getElementById("feedbackLoginHint");
+      const fbNick = document.getElementById("fbNickname");
+      const footerAuth = document.getElementById("footerAuthStatus");
 
-      // 新增使用者問題氣泡
-      const userBubble = document.createElement('div');
-      userBubble.className = 'p-3.5 rounded-2xl bg-harbor text-white text-sm ml-auto max-w-md';
-      userBubble.innerHTML = `<p class="font-bold text-xs opacity-80 mb-0.5">您的提問：</p><p>${escapeHtml(query)}</p>`;
-      chatBox.appendChild(userBubble);
-
-      // 顯示待跑掃光骨架屏
-      skeleton.classList.remove('hidden');
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      setTimeout(() => {
-        const answer = generateAiAnswer(query);
-        skeleton.classList.add('hidden');
-
-        const aiBubble = document.createElement('div');
-        aiBubble.className = 'p-4 rounded-2xl bg-softcard text-sm text-ink leading-relaxed border border-harbor/15';
-        aiBubble.innerHTML = `
-          <p class="font-extrabold text-harbor mb-1">AI 導覽回覆：</p>
-          <p>${answer.text}</p>
-          <div class="mt-3 pt-2.5 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
-            <a href="#checklist-section" class="inline-flex items-center gap-1 text-xs font-bold text-berry hover:underline">
-              <span><i class="ri-list-check-3"></i> 查看完整官方規則與行前檢核卡 →</span>
-            </a>
-            <span class="text-[11px] text-muted">※ 回覆依據《高雄親子遊樂園區研究書》生成，僅供行前參考</span>
-          </div>
-        `;
-        chatBox.appendChild(aiBubble);
-        chatBox.scrollTop = chatBox.scrollHeight;
-
-        state.isAiLoading = false;
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>送出提問</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>';
-      }, 650);
-    }
-
-    function generateAiAnswer(q) {
-      if (q.includes('雨') || q.includes('遮') || q.includes('室內')) {
-        return {
-          text: '園區<strong>東側挑高鋼構廠房</strong>具備半室內大型遮棚，下雨天仍可體驗：<strong>① 天車雲朵網遊藝裝置、② 天車主題遊戲區、③ 跑酷練習場、④ 抱石攀岩場、⑤ 創意積木場與球類空間</strong>。西側戶外的沙坑、彈跳床與輪動坡道遇豪雨或地面濕滑時則會暫停開放。'
-        };
-      }
-      if (q.includes('清場') || q.includes('休園') || q.includes('幾點') || q.includes('時間')) {
-        return {
-          text: '園區每日開放時間為 <strong>09:00－19:00</strong>（全區免費入場）。請特別注意：<br/>• <strong>中午清場時段：12:00－13:10</strong> 部分管制設施暫停開放整理（下午約 18:50 截止排隊）。<br/>• <strong>休園日規定（2026/9/28 起調整）：</strong>一般期間<strong>週二、週三休園</strong>；寒暑假期間<strong>週三休園</strong>（出發前請以高雄市政府最新公告為準）。'
-        };
-      }
-      if (q.includes('輕軌') || q.includes('交通') || q.includes('怎麼走') || q.includes('停車')) {
-        return {
-          text: '搭乘<strong>高雄輕軌至 C35 凱旋武昌站</strong>下車，步行約 <strong>1 分鐘</strong>即可抵達西側大門（亦可於 C36 凱旋二聖站下車）。公車可搭 100 路至「鐵路機廠」站，或 26、37、82 路。園區地址為<strong>高雄市鳳山區武慶二路 221 號</strong>，假日周邊車位有限，強烈建議搭乘輕軌前往。'
-        };
-      }
-      if (q.includes('球鞋') || q.includes('鞋') || q.includes('安全帽') || q.includes('規定')) {
-        return {
-          text: '<strong>「跑酷練習場」與「抱石攀岩場」</strong>因具高度與跳躍動作，強制規定須穿著<strong>包覆性佳的布鞋或球鞋，嚴禁穿拖鞋或涼鞋</strong>；另外<strong>「輪動坡道場」</strong>須自備並正確配戴安全帽等護具。'
-        };
-      }
-      return {
-        text: '高雄親子遊樂園區全區免費開放（09:00－19:00，中午 12:00－13:10 清場），共有逾 30 項分齡設施。若帶幼兒推薦東側「創意積木場」與「天車主題遊戲區」；大童與青少年推薦「天車雲朵網」、「跑酷練習場」與「抱石攀岩場」（記得穿包覆式球鞋）。您也可以點選上方 8 大策展卡片查看各區細節！'
-      };
-    }
-
-    // 12. 行前檢核與複製地址
-    function copyAddress() {
-      const addr = '高雄市鳳山區武慶二路 221 號';
-      const temp = document.createElement('textarea');
-      temp.value = addr;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('已複製園區地址：高雄市鳳山區武慶二路 221 號');
-      } catch (err) {
-        showToast('地址：高雄市鳳山區武慶二路 221 號');
-      }
-      document.body.removeChild(temp);
-    }
-
-    function updateChecklistProgress() {
-      const boxes = document.querySelectorAll('.checklist-box');
-      const checked = Array.from(boxes).filter(b => b.checked).length;
-      document.getElementById('checklist-status').textContent = `已完成 ${checked} / ${boxes.length} 項行前準備${checked === boxes.length ? '（準備齊全，安心出發！）' : ''}`;
-    }
-
-    // 13. 獨立意見回饋表單與登入自動偵測帶入帳號
-    function toggleMockLogin() {
-      state.isLoggedIn = !state.isLoggedIn;
-      const btn = document.getElementById('auth-toggle-btn');
-      const dot = document.getElementById('auth-status-dot');
-      const label = document.getElementById('auth-status-label');
-
-      btn.setAttribute('aria-pressed', state.isLoggedIn ? 'true' : 'false');
-      if (state.isLoggedIn) {
-        dot.className = 'w-2 h-2 rounded-full bg-berry';
-        label.textContent = state.mockUserAccount;
-        showToast(`已切換為登入狀態（${state.mockUserAccount}），回饋表單將自動帶入帳號`);
+      if (isLoggedIn) {
+        loginBtnLabel.textContent = "已登入 (demo_family)";
+        fbHint.textContent = "已登入測試帳號：demo_family";
+        fbNick.value = "demo_family";
+        footerAuth.innerHTML = `<i class="ri-user-follow-line"></i> 已登入測試帳號：demo_family`;
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-muted';
-        label.textContent = '訪客模式';
-        showToast('已切換為未登入訪客模式');
-      }
-
-      // 若目前正停留在回饋表單頁，即時同步帳號欄位狀態
-      if (!document.getElementById('feedback-view').classList.contains('hidden')) {
-        syncFeedbackAccountField();
+        loginBtnLabel.textContent = "登入";
+        fbHint.textContent = "未登入訪客模式";
+        if (fbNick.value === "demo_family") fbNick.value = "";
+        footerAuth.innerHTML = `<i class="ri-user-unfollow-line"></i> 已切換為未登入訪客模式`;
       }
     }
 
-    function syncFeedbackAccountField() {
-      const accInput = document.getElementById('fb-account');
-      const autoBadge = document.getElementById('fb-auto-badge');
-      if (state.isLoggedIn) {
-        accInput.value = state.mockUserAccount;
-        autoBadge.classList.remove('hidden');
-      } else {
-        accInput.value = '';
-        autoBadge.classList.add('hidden');
-      }
-    }
+    document.getElementById("loginStatusBtn").addEventListener("click", () => {
+      isLoggedIn = !isLoggedIn;
+      syncAuthUI();
+    });
 
-    function openFeedbackView() {
-      closeDropdownMenu();
-      closeMapPopover();
-      switchView('feedback');
-      syncFeedbackAccountField();
-      scrollToTopSmooth();
-      document.getElementById('fb-account').focus();
-    }
+    document.getElementById("toggleDemoLoginBtn").addEventListener("click", () => {
+      isLoggedIn = !isLoggedIn;
+      syncAuthUI();
+    });
 
-    function switchView(viewName) {
-      const guideView = document.getElementById('guide-view');
-      const feedbackView = document.getElementById('feedback-view');
-      if (viewName === 'feedback') {
-        guideView.classList.add('hidden');
-        feedbackView.classList.remove('hidden');
-      } else {
-        feedbackView.classList.add('hidden');
-        guideView.classList.remove('hidden');
-      }
-    }
-
-    function updateFeedbackCharCount(val) {
-      document.getElementById('fb-char-count').textContent = `${val.length} / 500 字`;
-    }
-
-    // 離開回饋表單防呆：若已輸入文字未送出，跳出回彈確認對話框
-    function attemptLeaveFeedback() {
-      const msg = document.getElementById('fb-message').value.trim();
-      const successHidden = document.getElementById('fb-success-panel').classList.contains('hidden');
-      if (msg.length > 0 && successHidden) {
-        openConfirmModal(
-          '確定要離開回饋表單嗎？',
-          '您已輸入的疑問或建議內容尚未送出，離開後內容將不會保留。',
-          () => {
-            resetFeedbackForm();
-            switchView('guide');
-            scrollToTopSmooth();
-          }
-        );
-      } else {
-        resetFeedbackForm();
-        switchView('guide');
-        scrollToTopSmooth();
-      }
-    }
-
-    function handleFeedbackSubmit(e) {
+    document.getElementById("feedbackForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const accInput = document.getElementById('fb-account');
-      const msgInput = document.getElementById('fb-message');
-      const accErr = document.getElementById('fb-account-error');
-      const msgErr = document.getElementById('fb-message-error');
+      const nick = document.getElementById("fbNickname").value.trim();
+      const topic = document.getElementById("fbTopic").value;
+      const msg = document.getElementById("fbMessage").value.trim();
+      const box = document.getElementById("feedbackResultBox");
+      box.style.display = "block";
+      box.innerHTML = `<strong>已收到您的回饋（展示模式）：</strong><br />稱呼：${nick}｜類別：${topic}<br />內容：${msg}`;
+      document.getElementById("fbMessage").value = "";
+    });
 
-      let valid = true;
-      if (!accInput.value.trim()) {
-        accErr.classList.remove('hidden');
-        valid = false;
-      } else {
-        accErr.classList.add('hidden');
-      }
+    document.getElementById("clearAllFavsBtn").addEventListener("click", () => {
+      favoriteIds = [];
+      document.getElementById("favCountBadge").textContent = "0";
+      renderChapters();
+      renderFavoritesView();
+    });
 
-      if (!msgInput.value.trim()) {
-        msgErr.classList.remove('hidden');
-        valid = false;
-      } else {
-        msgErr.classList.add('hidden');
-      }
+    document.getElementById("floatBackHomeBtn").addEventListener("click", () => {
+      switchTab("explore");
+    });
 
-      if (!valid) {
-        showToast('請檢查並填寫必填欄位');
-        return;
-      }
+    document.getElementById("footerBackTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-      const submitBtn = document.getElementById('fb-submit-btn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = '傳送整理中...';
-
-      const selectedType = document.querySelector('input[name="fb-type"]:checked').value;
-      const accountVal = accInput.value.trim();
-      const messageVal = msgInput.value.trim();
-      const timestamp = new Date().toLocaleString('zh-TW');
-
-      setTimeout(() => {
-        document.getElementById('feedback-form').classList.add('hidden');
-        const successPanel = document.getElementById('fb-success-panel');
-        successPanel.classList.remove('hidden');
-
-        document.getElementById('fb-success-summary').innerHTML =
-          `回傳信箱：<strong>4B5J2059@gmail.com</strong><br/>使用者帳號：<strong>${escapeHtml(accountVal)}</strong>｜問題類型：<strong>${escapeHtml(selectedType)}</strong><br/>送出時間：${timestamp}`;
-
-        const subject = encodeURIComponent(`[高雄親子遊樂園區回饋] ${selectedType} - ${accountVal}`);
-        const body = encodeURIComponent(`使用者帳號：${accountVal}\n回饋類型：${selectedType}\n送出時間：${timestamp}\n\n具體內容：\n${messageVal}`);
-        document.getElementById('fb-mailto-trigger').href = `mailto:4B5J2059@gmail.com?subject=${subject}&body=${body}`;
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = '送出回饋';
-        showToast('回饋資料已準備傳送');
-      }, 500);
-    }
-
-    function resetFeedbackForm() {
-      const form = document.getElementById('feedback-form');
-      form.reset();
-      form.classList.remove('hidden');
-      document.getElementById('fb-success-panel').classList.add('hidden');
-      document.getElementById('fb-account-error').classList.add('hidden');
-      document.getElementById('fb-message-error').classList.add('hidden');
-      updateFeedbackCharCount('');
-    }
-
-    // 14. 四份獨立法律／使用說明檢視 Modal
-    function openLegalModal(docKey) {
-      const doc = LEGAL_DOCS[docKey];
-      if (!doc) return;
-      state.lastFocusedElement = document.activeElement;
-
-      document.getElementById('legal-modal-title').textContent = doc.title;
-      document.getElementById('legal-modal-body').innerHTML = doc.sections.map(sec => `
-        <div class="p-4 rounded-2xl bg-softcard">
-          <h4 class="font-extrabold text-harbor mb-1.5">${sec.h}</h4>
-          <p class="text-ink whitespace-pre-line text-xs sm:text-sm leading-relaxed">${sec.p}</p>
-        </div>
-      `).join('');
-
-      const modal = document.getElementById('legal-modal');
-      modal.classList.remove('hidden');
-      modal.querySelector('button').focus();
-    }
-
-    // 15. 確認對話框（回彈效果 + Focus Trap + 預設焦點在取消鍵）
-    function openConfirmModal(title, desc, onConfirm) {
-      state.lastFocusedElement = document.activeElement;
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-desc').textContent = desc;
-
-      const okBtn = document.getElementById('confirm-ok-btn');
-      okBtn.onclick = () => {
-        closeConfirmModal();
-        onConfirm();
-      };
-
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.remove('hidden');
-      // 防呆：預設鍵盤焦點停在「取消保留」按鈕
-      document.getElementById('confirm-cancel-btn').focus();
-    }
-
-    function closeConfirmModal() {
-      closeModal('confirm-modal');
-    }
-
-    function closeModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (modal) modal.classList.add('hidden');
-      if (state.lastFocusedElement) {
-        state.lastFocusedElement.focus();
-      }
-    }
-
-    // 16. 下拉操作選單與導航控制
-    function toggleDropdownMenu() {
-      const btn = document.getElementById('nav-menu-btn');
-      const menu = document.getElementById('nav-dropdown-menu');
-      const isOpen = menu.classList.contains('open');
-      if (isOpen) {
-        closeDropdownMenu();
-      } else {
-        menu.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-        const firstItem = menu.querySelector('button');
-        if (firstItem) firstItem.focus();
-      }
-    }
-
-    function closeDropdownMenu() {
-      const btn = document.getElementById('nav-menu-btn');
-      const menu = document.getElementById('nav-dropdown-menu');
-      if (menu.classList.contains('open')) {
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    function navigateSection(sectionId) {
-      closeDropdownMenu();
-      switchView('guide');
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function scrollToTopSmooth() {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReduced ? 'auto' : 'smooth'
+    document.querySelectorAll(".legal-doc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const doc = LEGAL_DOCS[btn.dataset.doc];
+        if (!doc) return;
+        document.getElementById("modalEyebrow").textContent = "網站規範與法律聲明文件";
+        document.getElementById("modalTitle").textContent = doc.title;
+        document.getElementById("modalContent").innerHTML = `<p>${doc.body}</p>`;
+        document.getElementById("detailModal").classList.add("is-open");
       });
-    }
+    });
 
-    // 17. 全局鍵盤無障礙操作 (Esc 關閉 + Tab Focus Trap)
-    function initGlobalKeyboardHandlers() {
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeDropdownMenu();
-          closeMapPopover();
-          ['zone-detail-modal', 'confirm-modal', 'legal-modal'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el && !el.classList.contains('hidden')) {
-              closeModal(id);
-            }
-          });
-        }
+    window.addEventListener("resize", updateSlidingIndicators);
 
-        // Modal Focus Trap（開啟期間將 Tab 焦點鎖定在彈窗內部）
-        if (e.key === 'Tab') {
-          const openModal = ['zone-detail-modal', 'confirm-modal', 'legal-modal']
-            .map(id => document.getElementById(id))
-            .find(el => el && !el.classList.contains('hidden'));
-
-          if (openModal) {
-            const focusables = openModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-            if (focusables.length > 0) {
-              const first = focusables[0];
-              const last = focusables[focusables.length - 1];
-              if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-              } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-              }
-            }
-          }
-        }
-      });
-    }
-
-    // 18. 輕提示 (Toast) 與安全轉義工具
-    function showToast(message) {
-      const box = document.getElementById('toast-box');
-      const text = document.getElementById('toast-text');
-      text.textContent = message;
-      box.classList.remove('opacity-0', 'translate-y-4');
-      box.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => {
-        box.classList.add('opacity-0', 'translate-y-4');
-        box.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[m]));
-    }
+    renderChapters();
+    initMapAndFacilities();
+    renderFavoritesView();
+    updateSlidingIndicators();
   </script>
 </body>
 </html>
