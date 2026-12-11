@@ -85,6 +85,22 @@ nav button.on{border-top-color:var(--t);background:var(--b10)}
 .tel{font-weight:800;font-size:18px;margin-top:6px}
 #top{position:fixed;right:14px;bottom:92px;z-index:45;width:44px;height:44px;border:2px solid var(--b);background:var(--t);display:none;place-items:center}
 #top.on{display:grid}
+.fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;padding-top:12px;border-top:2px solid var(--b)}
+.fl a{font-weight:800;font-size:13px;color:var(--b);text-decoration:none;border-bottom:2px solid var(--t);padding-bottom:1px;cursor:pointer}
+.fl a:hover{background:var(--t)}
+.sh{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,26,43,.6);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.sh.on{visibility:visible;opacity:1}
+.sheet{width:100%;max-width:640px;max-height:86vh;background:var(--w);border:2px solid var(--b);border-bottom:0;box-shadow:0 -6px 0 var(--t);display:flex;flex-direction:column;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sh.on .sheet{transform:none}
+.dz{touch-action:none;cursor:grab;flex:none;border-bottom:2px solid var(--b)}
+.grab{display:flex;justify-content:center;padding:10px 0 4px}.grab i{width:48px;height:5px;background:var(--b);opacity:.55;border-radius:3px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 10px 18px}
+.sh-h small{display:block;font-size:10px;letter-spacing:.2em;font-weight:800}.sh-h h3{font-size:20px;line-height:1.3}
+.sh-h button{width:40px;height:40px;display:grid;place-items:center}
+.sh-b{overflow:auto;padding:16px 18px calc(32px + env(safe-area-inset-bottom,0px));font-size:14px;overscroll-behavior:contain}
+.sh-b h4{display:inline-block;background:var(--b);color:var(--w);padding:0 10px;font-size:13px;letter-spacing:.1em;margin:14px 0 6px}
+.sh-b h4:first-child{margin-top:0}.sh-b li{margin-left:20px;margin-bottom:4px}.sh-b p{margin-bottom:6px}
+.sh-b .upd{font-size:12px;opacity:.7;border-top:1.5px solid var(--b);margin-top:16px;padding-top:8px}
 @media(min-width:900px){.hero{padding:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -184,7 +200,9 @@ nav button.on{border-top-color:var(--t);background:var(--b10)}
 </nav>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
-<div class="ov" id="ov2" style="align-items:flex-end;padding:0"></div>
+<div class="sh" id="sh" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="dz" id="dz"><div class="grab"><i></i></div><div class="sh-h"><div><small id="sh-k"></small><h3 id="sh-t"></h3></div><button id="sh-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+  <div class="sh-b" id="sh-b"></div></div></div>
 <div class="drawer" id="drawer" role="dialog" aria-label="園區服務">
   <h3>園區服務與緊急資訊</h3>
   <button class="svc" data-h="16,28"><svg class="ic"><use href="#i-wc"/></svg><span>公共廁所<small>16 北側|28 南側(含機房側)</small></span></button>
@@ -240,7 +258,7 @@ try{done=new Set(JSON.parse(localStorage.getItem('khfp-stamps')||'[]'))}catch(e)
 const save=()=>{try{localStorage.setItem('khfp-stamps',JSON.stringify([...done]))}catch(e){}};
 
 // footers
-const foot=`<footer><b>高雄親子遊樂園區 KAOHSIUNG FUN PARK</b><p>地址:高雄市鳳山區武慶二路 221 號</p><p>開放時間:09:00–19:00|週二、週三公休(寒暑假僅週一公休)</p><p>全區免門票入園|服務電話 (07) 793-9666 #88575</p><small>© 高雄親子遊樂園區導覽 · 實際開放與休園資訊以現場與官方公告為準</small></footer>`;
+const foot=`<footer><b>高雄親子遊樂園區 KAOHSIUNG FUN PARK</b><p>地址:高雄市鳳山區武慶二路 221 號</p><p>開放時間:09:00–19:00|週二、週三公休(寒暑假僅週一公休)</p><p>全區免門票入園|服務電話 (07) 793-9666 #88575</p><small>© 高雄親子遊樂園區導覽 · 實際開放與休園資訊以現場與官方公告為準</small><div class="fl"><a data-doc="guide" role="button" tabindex="0">使用說明</a><a data-doc="use" role="button" tabindex="0">使用權政策</a><a data-doc="copy" role="button" tabindex="0">著作權政策</a><a class="fb" href="#" target="_blank" rel="noopener">回饋表單</a></div></footer>`;
 ['map','enc','guide'].forEach(k=>$('#f-'+k).innerHTML=foot);
 
 // chips
@@ -354,7 +372,7 @@ function openF(n){cur=n;const f=F[n-1];
  $('#ov').classList.add('on');}
 function closeM(){$('#ov').classList.remove('on')}
 $('#ov').onclick=e=>{if(e.target.id=='ov')closeM()};
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeM();closeD()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeM();closeD();closeSheet()}});
 
 // ---------- nav / drawer ----------
 const dr=$('#drawer');
@@ -372,6 +390,55 @@ $$('.svc').forEach(b=>b.onclick=()=>{const ids=b.dataset.h.split(',').map(Number
  setTimeout(()=>$('#p-map .mapbox').scrollIntoView({behavior:'smooth',block:'center'}),50)});
 const tb=$('#top');window.addEventListener('scroll',()=>tb.classList.toggle('on',scrollY>400));
 tb.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// ---------- footer docs (bottom sheets) ----------
+const DOCS={
+guide:['USER GUIDE','使用說明',`<h4>網頁簡介</h4><p>本網頁為「高雄親子遊樂園區」的互動導覽,提供地圖瀏覽、設施查詢、園區資訊與探索集章,可於手機與電腦使用。</p>
+<h4>互動地圖</h4><ul><li>滑鼠滾輪或右上角「+ / −」縮放,拖曳地圖平移,點「重置」回到全景</li><li>點擊地圖上的設施編號,開啟介紹、使用方法與安全規則</li><li>上方篩選列可只顯示半室外區、中央走廊、室內區或親子廁所與服務</li></ul>
+<h4>設施圖鑑</h4><ul><li>可依名稱、編號或關鍵字搜尋,並依分區篩選</li><li>點擊卡片開啟與地圖相同的詳細內容</li></ul>
+<h4>探索集章</h4><ul><li>於設施卡片底部點「蓋下探索印章」,即可記錄已體驗項目;再按一次可取消</li><li>頁首顯示已探索數量(共 28 項)</li><li>集章紀錄僅儲存於目前裝置的瀏覽器,更換裝置或清除瀏覽資料後不會保留</li></ul>
+<h4>園區服務</h4><p>點底部「園區服務」,可一鍵在地圖上高亮廁所、服務台與家長休憩區,並查看服務電話。</p>
+<h4>注意事項</h4><p>開放時間、設施狀態與管制規則可能依現場與官方公告調整,請以現場公告為準。</p>`],
+use:['TERMS OF USE','使用權政策',`<h4>適用範圍</h4><p>當您瀏覽或使用本網頁,即表示您已閱讀並同意以下條款。本網頁為園區導覽與資訊整理用途之作品,並非園區管理單位之官方網站。</p>
+<h4>使用許可</h4><ul><li>您可基於個人、家庭、教學等非商業目的瀏覽與使用本網頁</li><li>禁止未經許可進行大量擷取、惡意干擾、破壞或試圖取得非公開資料</li><li>禁止將本網頁用於任何違法或侵害他人權益之用途</li></ul>
+<h4>資訊正確性</h4><p>我們致力維持內容正確,但開放時間、費用、交通、設施狀態與規則可能隨時調整。實際資訊請以園區現場公告與主管機關官方發布為準,本網頁不保證資料之即時性與完整性。</p>
+<h4>責任限制</h4><p>因使用或無法使用本網頁所生之任何直接或間接損失,本網頁不負賠償責任。進入園區遊玩時,請遵守現場人員指示與各設施安全規定,家長應全程看顧孩童。</p>
+<h4>個人資料與本機儲存</h4><p>本網頁不要求註冊,集章紀錄僅儲存於您裝置的瀏覽器(localStorage)。若您使用「回饋表單」,填寫內容將由第三方表單服務 Tally 處理,請避免填入不必要的個人敏感資料。</p>
+<h4>條款修改</h4><p>本政策得隨時更新,更新後繼續使用即視為同意修改內容。</p>`],
+copy:['COPYRIGHT POLICY','著作權政策',`<h4>著作權歸屬</h4><p>本網頁之版面設計、程式碼、圖示、地圖繪製與文字編排,除另有標示外,著作權歸本網頁製作者所有,並受著作權法保護。</p>
+<h4>第三方權利</h4><p>「高雄親子遊樂園區」之名稱、標誌、現場導覽牌內容、照片與相關商標,其權利歸原權利人所有。本網頁僅基於介紹與導覽目的,以自行繪製之簡化圖示與整理文字呈現,並無意主張其權利。</p>
+<h4>合理使用範圍</h4><ul><li>可為個人學習、教學、非營利報導與分享連結而引用,並請註明出處</li><li>未經書面同意,不得重製、改作、散布或商業利用本網頁之設計與程式碼</li></ul>
+<h4>侵權通知與更正</h4><p>若您認為本網頁內容有侵害權利或資訊錯誤之處,請透過「回饋表單」告知,我們將於確認後儘速處理、更正或移除。</p>`]
+};
+const sh=$('#sh'),sheet=$('#sheet');let lastFocus=null;
+function openSheet(k){const d=DOCS[k];if(!d)return;lastFocus=document.activeElement;
+ $('#sh-k').textContent=d[0];$('#sh-t').textContent=d[1];$('#sh-b').innerHTML=d[2]+'<p class="upd">最後更新:2026 年 12 月</p>';$('#sh-b').scrollTop=0;
+ sheet.style.transform='';sheet.style.transition='';sh.classList.add('on');sh.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#sh-x').focus({preventScroll:true})}
+function closeSheet(){if(!sh.classList.contains('on'))return;sheet.style.transform='';sheet.style.transition='';sh.classList.remove('on');sh.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-doc]');if(a){e.preventDefault();openSheet(a.dataset.doc)}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches&&e.target.matches('[data-doc]'))openSheet(e.target.dataset.doc)});
+sh.addEventListener('click',e=>{if(e.target===sh)closeSheet()});
+$('#sh-x').onclick=closeSheet;
+// drag the top of the card downward to close
+(()=>{const dz=$('#dz');let y0=null,dy=0,t0=0;
+ dz.addEventListener('pointerdown',e=>{if(e.target.closest('#sh-x'))return;y0=e.clientY;dy=0;t0=Date.now();dz.setPointerCapture(e.pointerId);sheet.style.transition='none'});
+ dz.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sheet.style.transform=`translateY(${dy}px)`});
+ const end=()=>{if(y0===null)return;const fast=dy/(Date.now()-t0+1)>0.5;y0=null;sheet.style.transition='';
+  if(dy>110||(fast&&dy>40))closeSheet();else sheet.style.transform=''};
+ dz.addEventListener('pointerup',end);dz.addEventListener('pointercancel',end)})();
+
+// ---------- feedback page (opens in a new tab) ----------
+(()=>{const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回饋表單｜高雄親子遊樂園區 KAOHSIUNG FUN PARK</title>
+<style>*{box-sizing:border-box;margin:0}body{background:#fff;color:#061A2B;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;background-image:linear-gradient(rgba(6,26,43,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(6,26,43,.1) 1px,transparent 1px);background-size:40px 40px}
+header{background:#fff;border-bottom:2px solid #061A2B;padding:12px 16px}header b{display:block;font-size:15px}header small{font-size:10px;letter-spacing:.14em;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:24px 16px 60px}h1{font-size:24px;border-left:8px solid #00C4B4;padding-left:10px;margin-bottom:8px}p.l{margin-bottom:16px}
+.f{background:#fff;border:2px solid #061A2B;padding:16px;min-height:240px}a.b{display:inline-block;margin-top:16px;border:2px solid #061A2B;padding:8px 16px;font-weight:800;color:#061A2B;text-decoration:none;background:#00C4B4}</style></head><body>
+<header><b>高雄親子遊樂園區</b><small>KAOHSIUNG FUN PARK</small></header>
+<main><h1>回饋表單</h1><p class="l">感謝您使用本導覽網頁,歡迎告訴我們使用感受、資訊錯誤或改善建議。</p>
+<div class="f"><iframe data-tally-src="https://tally.so/embed/RWzD7l?alignLeft=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1" loading="lazy" width="100%" height="200" frameborder="0" marginheight="0" marginwidth="0" title="高雄親子遊樂園區－網頁回饋"></iframe></div>
+<a class="b" href="javascript:window.close()">關閉此頁</a></main>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){try{/^https?:$/.test(new URL(e.dataset.tallySrc,d.baseURI).protocol)&&(e.src=e.dataset.tallySrc)}catch(r){}}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}<\/script></body></html>`;
+ try{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));$$('a.fb').forEach(a=>a.href=u)}catch(e){}})();
 renderEnc();paint();
 </script>
 </body>
