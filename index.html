@@ -135,7 +135,7 @@ nav button.on{background:var(--w)}
 .sc-slot:nth-child(3n){border:0;border-radius:0}
 .sc-slot .sc-no,.sc-slot .sc-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .sc-slot:focus-visible{outline:3px solid var(--t);outline-offset:-5px;border-radius:50%}
-.sc-slot .sc-mark{position:absolute;left:50%;top:50%;width:88%;height:88%;display:grid;place-items:center;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(0);opacity:0;transition:transform .28s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.sc-slot .sc-mark{position:absolute;left:50%;top:50%;width:82%;height:82%;padding:4%;box-sizing:border-box;display:grid;place-items:center;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(0);opacity:0;transition:transform .28s cubic-bezier(.2,1.4,.4,1),opacity .2s}
 .sc-slot .sc-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(47,69,96,.12))}
 .sc-slot.done .sc-mark{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1);opacity:.96}
 .sc-info{max-width:520px;margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--b);background:var(--s);padding:10px 14px;font-weight:700;font-size:14px}
@@ -430,6 +430,7 @@ P9.slice(1).forEach(([x,y])=>{const g=document.createElementNS(NS,'g');g.setAttr
  g.innerHTML=`<circle class="ring" r="18"/><circle class="c" r="16"/><text>9</text>`;NG.appendChild(g)});
 const nodeEl=n=>$$('.node').filter(e=>e.dataset.n==n);
 
+function getStampArt(n){if(n>=1&&n<=11)return STAMP_ART[0];if(n>=12&&n<=15)return STAMP_ART[1];return STAMP_ART[2];}
 function renderStampCard(){
  const grid=$('#scGrid');
  if(!grid)return;
@@ -439,7 +440,7 @@ function renderStampCard(){
   return `<button type="button" class="sc-slot${isDone?' done':''}" data-n="${n}" style="--rot:${rot}deg" aria-label="${n}號 ${f[3]}，${isDone?'已完成集章':'尚未集章'}；點擊查看設施詳情">
     <span class="sc-no">${String(n).padStart(2,'0')}</span>
     <span class="sc-name">${f[3]}</span>
-    <span class="sc-mark" aria-hidden="true"><img src="${STAMP_ART[(n-1)%3]}" alt=""></span>
+    <span class="sc-mark" aria-hidden="true"><img src="${getStampArt(n)}" alt=""></span>
    </button>`;
  }).join('');
  const count=$('#scCnt');
@@ -488,7 +489,7 @@ function openF(n){cur=n;const f=F[n-1];
  $('#modal').innerHTML=`<button class="x" aria-label="關閉" onclick="closeM()">${ic('x')}</button>
  <div class="mh"><div class="num">${n}</div><div><small>${Z[f[1]]}</small><h3>${f[3]}</h3></div></div>
  <div class="mb"><h4>設施介紹</h4><p>${f[4]}</p><h4>使用方法</h4><p>${f[5]}</p><h4>安全與管制規則</h4><i class="fc wow sm" aria-hidden="true"></i><ul>${f[6].split('|').map(r=>`<li>${r}</li>`).join('')}</ul>${ctrl}</div>
- <div class="mf"><button class="stamp${done.has(n)?' on':''}" id="st"><img class="stamp-mascot" src="${STAMP_ART[(n-1)%3]}" alt=""><span>${done.has(n)?'已蓋下印章 EXPLORED':'蓋下探索印章 EXPLORED'}</span></button></div>`;
+ <div class="mf"><button class="stamp${done.has(n)?' on':''}" id="st"><img class="stamp-mascot" src="${getStampArt(n)}" alt=""><span>${done.has(n)?'已蓋下印章 EXPLORED':'蓋下探索印章 EXPLORED'}</span></button></div>`;
  $('#st').onclick=()=>{done.has(n)?done.delete(n):done.add(n);save();paint();openF(n)};
  $('#ov').classList.add('on');}
 function closeM(){$('#ov').classList.remove('on')}
